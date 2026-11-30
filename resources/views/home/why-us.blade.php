@@ -245,15 +245,14 @@
 
                 <!-- 5-Step Process Timeline Container -->
                 <div class="relative">
-                    <!-- Desktop Connecting Horizontal Line -->
-                    <div class="hidden lg:block absolute top-[27px] left-[7%] right-[7%] h-[2px] bg-slate-200 z-0" aria-hidden="true"></div>
-
                     <!-- 5 Step Columns Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-5 relative z-10">
 
                         <!-- Step 01 -->
-                        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5">
+                        <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <!-- Desktop Connecting Horizontal Line to Step 02 -->
+                            <div class="hidden lg:block absolute top-[27px] left-14 -right-5 h-[2px] bg-slate-200 z-0" aria-hidden="true"></div>
+                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5 relative z-10">
                                 01
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 font-sans mb-1">PHASE 1</span>
@@ -269,8 +268,10 @@
                         </div>
 
                         <!-- Step 02 -->
-                        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5">
+                        <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <!-- Desktop Connecting Horizontal Line to Step 03 -->
+                            <div class="hidden lg:block absolute top-[27px] left-14 -right-5 h-[2px] bg-slate-200 z-0" aria-hidden="true"></div>
+                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5 relative z-10">
                                 02
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 font-sans mb-1">PHASE 2</span>
@@ -286,8 +287,10 @@
                         </div>
 
                         <!-- Step 03 -->
-                        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5">
+                        <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <!-- Desktop Connecting Horizontal Line to Step 04 -->
+                            <div class="hidden lg:block absolute top-[27px] left-14 -right-5 h-[2px] bg-slate-200 z-0" aria-hidden="true"></div>
+                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5 relative z-10">
                                 03
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 font-sans mb-1">PHASE 3</span>
@@ -303,8 +306,10 @@
                         </div>
 
                         <!-- Step 04 -->
-                        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5">
+                        <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <!-- Desktop Connecting Horizontal Line to Step 05 -->
+                            <div class="hidden lg:block absolute top-[27px] left-14 -right-5 h-[2px] bg-slate-200 z-0" aria-hidden="true"></div>
+                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5 relative z-10">
                                 04
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 font-sans mb-1">PHASE 4</span>
@@ -320,8 +325,8 @@
                         </div>
 
                         <!-- Step 05 -->
-                        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5">
+                        <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <div class="size-14 rounded-full bg-white border-2 border-slate-900 text-slate-900 font-sans font-bold text-base flex items-center justify-center shadow-xs mb-5 relative z-10">
                                 05
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 font-sans mb-1">PHASE 5</span>
@@ -582,7 +587,7 @@
                         <div class="mt-1 text-xs text-slate-500 font-sans">Shipped on time and on budget</div>
                     </div>
 
-                    <div class="pt-6 md:pt-0 md:px-6">
+                    <div class="md:pt-0 md:px-6">
                         <div class="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-normal text-black leading-none tracking-tight">
                             99.9%
                         </div>

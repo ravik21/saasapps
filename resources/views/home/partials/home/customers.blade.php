@@ -1,5 +1,9 @@
 @php
-    $reviews = \App\Models\ClientReview::orderBy('rating', 'desc')->orderBy('created_at', 'desc')->get();
+    try {
+        $reviews = $reviews ?? \App\Models\ClientReview::orderBy('rating', 'desc')->orderBy('created_at', 'desc')->get();
+    } catch (\Throwable $e) {
+        $reviews = collect();
+    }
     $featured = $reviews->first();
 @endphp
 

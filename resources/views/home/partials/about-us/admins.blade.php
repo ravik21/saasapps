@@ -1,5 +1,9 @@
 @php
-    $admins = \App\Models\User::role('Admin')->take(2)->get();
+    try {
+        $admins = $admins ?? \App\Models\User::role('Admin')->take(2)->get();
+    } catch (\Throwable $e) {
+        $admins = collect();
+    }
     $services = config('landing.services', []);
     $servicesList = collect($services)
         ->pluck('name')

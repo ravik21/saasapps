@@ -31,29 +31,37 @@
                     <div class="ref-trust-track">
                         <!-- Group 1 -->
                         <div class="ref-trust-group">
-                            <img src="{{ asset('images/landing/projects/trustpatrick-mono.png') }}" alt="TrustPatrick" class="ref-t-logo ref-t-img">
                             <img src="{{ asset('images/icons/laravel.svg') }}" alt="Laravel" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/landing/projects/thrivecoach-mono.png') }}" alt="ThriveCoach" class="ref-t-logo ref-t-img">
-                            <img src="{{ asset('images/icons/stripe.svg') }}" alt="Stripe" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/landing/projects/qurater-mono.png') }}" alt="Qurater" class="ref-t-logo ref-t-img">
+                            <img src="{{ asset('images/icons/react.svg') }}" alt="React" class="ref-t-logo ref-t-svg">
                             <img src="{{ asset('images/icons/vuejs.svg') }}" alt="Vue.js" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/landing/projects/prescribery-mono.png') }}" alt="Prescribery" class="ref-t-logo ref-t-img">
-                            <img src="{{ asset('images/icons/mysql.svg') }}" alt="MySQL" class="ref-t-logo ref-t-svg">
                             <img src="{{ asset('images/icons/nodejs.svg') }}" alt="Node.js" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/python.svg') }}" alt="Python" class="ref-t-logo ref-t-svg">
                             <img src="{{ asset('images/icons/php.svg') }}" alt="PHP" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/mysql.svg') }}" alt="MySQL" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/aws.svg') }}" alt="AWS" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/docker.svg') }}" alt="Docker" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/stripe.svg') }}" alt="Stripe" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/paypal.svg') }}" alt="PayPal" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/openai.svg') }}" alt="OpenAI" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/github.svg') }}" alt="GitHub" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/salesforce.svg') }}" alt="Salesforce" class="ref-t-logo ref-t-svg">
                         </div>
                         <!-- Group 2 (duplicated sequence for seamless infinite loop) -->
                         <div class="ref-trust-group" aria-hidden="true">
-                            <img src="{{ asset('images/landing/projects/trustpatrick-mono.png') }}" alt="" class="ref-t-logo ref-t-img">
                             <img src="{{ asset('images/icons/laravel.svg') }}" alt="" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/landing/projects/thrivecoach-mono.png') }}" alt="" class="ref-t-logo ref-t-img">
-                            <img src="{{ asset('images/icons/stripe.svg') }}" alt="" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/landing/projects/qurater-mono.png') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/react.svg') }}" alt="" class="ref-t-logo ref-t-svg">
                             <img src="{{ asset('images/icons/vuejs.svg') }}" alt="" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/landing/projects/prescribery-mono.png') }}" alt="" class="ref-t-logo ref-t-svg">
-                            <img src="{{ asset('images/icons/mysql.svg') }}" alt="" class="ref-t-logo ref-t-svg">
                             <img src="{{ asset('images/icons/nodejs.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/python.svg') }}" alt="" class="ref-t-logo ref-t-svg">
                             <img src="{{ asset('images/icons/php.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/mysql.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/aws.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/docker.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/stripe.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/paypal.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/openai.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/github.svg') }}" alt="" class="ref-t-logo ref-t-svg">
+                            <img src="{{ asset('images/icons/salesforce.svg') }}" alt="" class="ref-t-logo ref-t-svg">
                         </div>
                     </div>
                 </div>

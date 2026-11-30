@@ -1,5 +1,9 @@
 @php
-    $teams = \App\Models\User::role('Developer')->get();
+    try {
+        $teams = $teams ?? \App\Models\User::role('Developer')->get();
+    } catch (\Throwable $e) {
+        $teams = collect();
+    }
     
     // Array of SVG mask definitions
     $svgMasks = [

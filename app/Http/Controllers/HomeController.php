@@ -11,12 +11,20 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $reviews = ClientReview::orderBy('rating', 'desc')
-            ->orderBy('created_at', 'desc')
-            ->take(8)
-            ->get();
+        try {
+            $reviews = ClientReview::orderBy('rating', 'desc')
+                ->orderBy('created_at', 'desc')
+                ->take(8)
+                ->get();
+        } catch (\Throwable $e) {
+            $reviews = collect();
+        }
 
-        $projects = Project::latest()->take(6)->get();
+        try {
+            $projects = Project::latest()->take(6)->get();
+        } catch (\Throwable $e) {
+            $projects = collect();
+        }
 
         return view('home.index', compact('reviews', 'projects'));
     }
@@ -142,7 +150,19 @@ class HomeController extends Controller
 
     public function aboutUs()
     {
-        return view('home.about-us');
+        try {
+            $admins = \App\Models\User::role('Admin')->take(2)->get();
+        } catch (\Throwable $e) {
+            $admins = collect();
+        }
+
+        try {
+            $teams = \App\Models\User::role('Developer')->get();
+        } catch (\Throwable $e) {
+            $teams = collect();
+        }
+
+        return view('home.about-us', compact('admins', 'teams'));
     }
 
     public function whyUs()
@@ -177,10 +197,19 @@ class HomeController extends Controller
 
     public function cases()
     {
-        $projects = Project::where('is_published', true)->orderBy('sort_order')->orderByDesc('created_at')->get();
-        $allReviews = ClientReview::orderBy('rating', 'desc')
-                                ->orderBy('created_at', 'desc')
-                                ->get();
+        try {
+            $projects = Project::where('is_published', true)->orderBy('sort_order')->orderByDesc('created_at')->get();
+        } catch (\Throwable $e) {
+            $projects = collect();
+        }
+
+        try {
+            $allReviews = ClientReview::orderBy('rating', 'desc')
+                                    ->orderBy('created_at', 'desc')
+                                    ->get();
+        } catch (\Throwable $e) {
+            $allReviews = collect();
+        }
 
         $topCases   = $allReviews->take(4);
         $otherCases = $allReviews->skip(4);

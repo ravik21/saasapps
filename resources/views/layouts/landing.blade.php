@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}"
-    class="scroll-pt-20 overflow-x-hidden bg-white text-gray-900 antialiased scroll-smooth">
+    class="scroll-pt-20 overflow-x-clip bg-white text-gray-900 antialiased scroll-smooth">
 
 <head>
     <meta charset="utf-8">
