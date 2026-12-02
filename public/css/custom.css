@@ -797,6 +797,28 @@ button.btn-dark.rounded-pill:hover {
     display: inline-block !important;
 }
 
+/* Project Category Column Styling - Plain text, no pill/chip */
+.project-category-text,
+.table.admin-table .project-category-text {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.45 !important;
+    display: inline-block !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    vertical-align: middle !important;
+}
+
 /* Monochrome Pagination System */
 .monochrome-pagination-wrapper,
 .card-footer nav {

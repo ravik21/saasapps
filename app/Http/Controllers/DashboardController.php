@@ -18,6 +18,8 @@ class DashboardController extends Controller
 
     public function index()
     {
+        abort_if(auth()->user()?->hasRole('Trainee') && ! auth()->user()?->hasRole('Admin'), 403);
+
         $stats = [
             'teams' => $this->developerUsersQuery()->count(),
             'projects' => Project::count(),

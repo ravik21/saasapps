@@ -77,6 +77,10 @@ class ClientReviewController extends Controller
 
         ClientReview::create($data);
 
+        if ($request->routeIs('review.store')) {
+            return redirect()->route('review.thankyou')->with('success', 'Thank you for sharing your review!');
+        }
+
         return redirect()->route('client-reviews.index')->with('success', 'Client review created successfully.');
     }
 

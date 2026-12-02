@@ -11,7 +11,7 @@
             this.action = data.action || '';
             this.title = data.title || 'Delete Project?';
             this.name = data.name || '';
-            this.buttonText = 'Delete Project';
+            this.buttonText = data.buttonText || 'Delete Project';
             
             if (data.message) {
                 this.message = data.message;
@@ -143,7 +143,7 @@
                       style="width: 13px; height: 13px; border-width: 2px; display: none;" 
                       role="status" 
                       aria-hidden="true"></span>
-                <span>Delete Project</span>
+                <span x-text="buttonText">Delete Project</span>
             </button>
         </div>
     </div>

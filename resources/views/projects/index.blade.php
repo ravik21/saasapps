@@ -103,9 +103,9 @@
                         </div>
                     </td>
 
-                    <!-- Category -->
+                    <!-- Category: Clean text without pill/chip styling -->
                     <td>
-                        <span class="badge-designation-pill" style="font-size: 11.5px; padding: 2px 8px;">
+                        <span class="project-category-text" style="font-size: 13px; color: #334155; line-height: 1.45; font-weight: 400; display: inline-block; white-space: normal; background: none; border: none; padding: 0;">
                             {{ $project->category ?: ($project->client ?: 'General') }}
                         </span>
                     </td>

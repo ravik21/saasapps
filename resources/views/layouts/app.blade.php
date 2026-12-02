@@ -36,6 +36,7 @@
         <main class="container-fluid px-0 position-relative admin-layout-shell"
               x-data="{ sidebarOpen: false }"
               @keydown.escape.window="sidebarOpen = false"
+              @resize.window="if (window.innerWidth >= 992) sidebarOpen = false"
               x-effect="document.body.classList.toggle('sidebar-drawer-open', sidebarOpen)">
             <!-- Mobile Drawer Backdrop Overlay -->
             <div x-show="sidebarOpen"

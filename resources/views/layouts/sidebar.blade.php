@@ -1,5 +1,6 @@
 @php
     $roleMenuActive = request()->routeIs('roles.*') || request()->routeIs('permissions.*');
+    $trainingMenuActive = request()->routeIs('admin.training.*');
 @endphp
 
 <aside id="adminSidebarDrawer" class="ps-3 pe-2 py-2 sidebar" :class="{ 'open': sidebarOpen }">
@@ -159,6 +160,97 @@
                     </a>
                 </li>
             @endcan
+
+            @if(auth()->check() && (auth()->user()->hasRole('Admin') || auth()->user()->can('manage training')))
+                <li class="nav-item" x-data="{ open: {{ $trainingMenuActive ? 'true' : 'false' }} }">
+                    <a class="nav-link d-flex align-items-center {{ $trainingMenuActive ? 'parent-active' : '' }}"
+                        href="javascript:void(0)"
+                        role="button"
+                        @click.prevent="open = !open"
+                        :aria-expanded="open.toString()"
+                        aria-controls="trainingManagementMenu"
+                        style="cursor: pointer;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" class="svg-stroke">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"></path>
+                            <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"></path>
+                        </svg>
+
+                        <span class="mx-3">Training Management</span>
+
+                        <i class="ms-auto bi bi-chevron-down sidebar-chevron" :class="{ 'rotate-180': open }"></i>
+                    </a>
+
+                    <div id="trainingManagementMenu"
+                        x-show="open"
+                        x-cloak
+                        x-transition:enter="transition-all ease-out duration-200"
+                        x-transition:enter-start="opacity-0 -translate-y-1"
+                        x-transition:enter-end="opacity-100 translate-y-0"
+                        x-transition:leave="transition-all ease-in duration-150"
+                        x-transition:leave-start="opacity-100 translate-y-0"
+                        x-transition:leave-end="opacity-0 -translate-y-1">
+                        <ul class="nav flex-column ms-4">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.index') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.index') }}">
+                                    Training Overview
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.courses*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.courses') }}">
+                                    Courses
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.trainees*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.trainees') }}">
+                                    Trainees
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.enrollments*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.enrollments') }}">
+                                    Enrollments
+                                </a>
+                            </li>
+                            <li class="nav-item mt-1">
+                                <span class="d-block px-3 py-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.06em; color: #94A3B8;">
+                                    Assignments &amp; Reviews
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.assignments*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.assignments.index') }}">
+                                    Assignments
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.submissions*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.submissions.index') }}">
+                                    Submissions &amp; Reviews
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.reports*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.reports') }}">
+                                    Reports
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
         </ul>
     </div>
     <div class="sidebar-footer-container">
@@ -178,16 +270,34 @@
                     </div>
                 </div>
             </div>
-            <div class="dropdown dropstart">
-                <button class="btn btn-sm p-1 border-0 rounded-circle text-muted" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Account settings">
+            <div class="position-relative"
+                 x-data="{ accountOpen: false }"
+                 @click.outside="accountOpen = false"
+                 @keydown.escape.window="accountOpen = false">
+                <button class="btn btn-sm p-1 border-0 rounded-circle text-muted"
+                        type="button"
+                        @click.stop="accountOpen = !accountOpen"
+                        :aria-expanded="accountOpen.toString()"
+                        aria-haspopup="true"
+                        title="Account settings">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="1.5"></circle>
                         <circle cx="12" cy="5" r="1.5"></circle>
                         <circle cx="12" cy="19" r="1.5"></circle>
                     </svg>
                 </button>
-                <div class="dropdown-menu shadow-sm border py-1" style="font-size: 13px; border-color: #E2E8F0 !important;">
-                    <a class="dropdown-item py-1.5 px-3 d-flex align-items-center" @click="if (window.innerWidth < 992) sidebarOpen = false" href="{{ route('profile.edit') }}" style="color: #334155;">
+                <div class="dropdown-menu shadow-sm border py-1"
+                     :class="{ 'show': accountOpen }"
+                     x-show="accountOpen"
+                     x-cloak
+                     x-transition:enter="transition ease-out duration-150"
+                     x-transition:enter-start="opacity-0 scale-95"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     x-transition:leave="transition ease-in duration-100"
+                     x-transition:leave-start="opacity-100 scale-100"
+                     x-transition:leave-end="opacity-0 scale-95"
+                     style="position: absolute; bottom: calc(100% + 8px); right: 0; top: auto; left: auto; min-width: 170px; z-index: 1060; font-size: 13px; border-color: #E2E8F0 !important;">
+                    <a class="dropdown-item py-1.5 px-3 d-flex align-items-center" @click="accountOpen = false; if (window.innerWidth < 992) sidebarOpen = false" href="{{ route('profile.edit') }}" style="color: #334155;">
                         <svg class="me-2" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
