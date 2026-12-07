@@ -93,7 +93,7 @@
                                     </a>
                                 </td>
                                 <td style="font-size: 12.5px; color: #64748B;">{{ $assignment->scopeLabel() }}</td>
-                                <td><span class="badge-count-pill" style="font-size: 11px;">{{ \App\Models\TrainingAssignment::TYPES[$assignment->assignment_type] ?? $assignment->assignment_type }}</span></td>
+                                <td><span class="badge-count-pill text-nowrap" style="font-size: 11px;">{{ \App\Models\TrainingAssignment::TYPES[$assignment->assignment_type] ?? $assignment->assignment_type }}</span></td>
                                 <td>{{ $assignment->passing_marks }} / {{ $assignment->max_marks }}</td>
                                 <td>{{ $assignment->submissions_count }}</td>
                                 <td>

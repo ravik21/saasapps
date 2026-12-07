@@ -1130,6 +1130,7 @@ button.btn-dark.rounded-pill:hover {
         left: 0 !important;
     }
 
+    .sidebar .admin-drawer-close.btn-close,
     .sidebar .sidebar-toggle.btn-close {
         background-size: 10px;
         border-radius: 8px !important;
@@ -1147,6 +1148,27 @@ button.btn-dark.rounded-pill:hover {
     body.sidebar-drawer-open {
         overflow: hidden !important;
     }
+}
+
+/* Prevent duplicate native arrows or wrapped text inside Bootstrap .form-select */
+select.form-select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding-right: 2.25rem !important;
+}
+
+select.form-select:not([multiple]):not([size]) {
+    min-height: 38px;
+    height: 39px !important;
+    line-height: 1.35 !important;
+}
+
+select.form-select::picker-icon {
+    display: none !important;
 }
 
 /* 9. What Makes SaaSApps Different */

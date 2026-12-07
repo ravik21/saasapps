@@ -67,14 +67,27 @@ class ReportController extends Controller
 
         // Course-wise performance summary
         $coursePerformance = TrainingCourse::query()
+            ->when($courseId, fn ($q) => $q->whereKey((int) $courseId))
             ->withCount(['assignments'])
             ->orderBy('sort_order')
             ->get();
+
+        $courseUserIds = null;
+        if ($courseId) {
+            $enrolledUserIds = \App\Models\TrainingEnrollment::query()
+                ->where('training_course_id', (int) $courseId)
+                ->pluck('user_id');
+            $submittedUserIds = TrainingAssignmentSubmission::query()
+                ->whereHas('assignment', fn ($a) => $a->where('training_course_id', (int) $courseId))
+                ->pluck('user_id');
+            $courseUserIds = $enrolledUserIds->merge($submittedUserIds)->unique()->values()->all();
+        }
 
         // Trainee-wise paginated performance
         $traineePerformance = User::query()
             ->whereHas('roles', fn ($q) => $q->where('name', 'Trainee'))
             ->when($traineeId, fn ($q) => $q->whereKey((int) $traineeId))
+            ->when($courseUserIds !== null, fn ($q) => $q->whereIn('id', empty($courseUserIds) ? [0] : $courseUserIds))
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();

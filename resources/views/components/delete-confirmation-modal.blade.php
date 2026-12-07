@@ -11,7 +11,7 @@
             this.action = data.action || '';
             this.title = data.title || 'Delete Project?';
             this.name = data.name || '';
-            this.buttonText = data.buttonText || 'Delete Project';
+            this.buttonText = data.buttonText || this.title.replace(/\?$/, '') || 'Delete';
             
             if (data.message) {
                 this.message = data.message;

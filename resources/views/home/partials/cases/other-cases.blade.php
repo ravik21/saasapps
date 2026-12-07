@@ -45,8 +45,14 @@
                         </div>
 
                         <!-- Quotation Text -->
+                        @php
+                            $reviewText = trim($review->review);
+                            if (str_ends_with($reviewText, 'recomm')) {
+                                $reviewText = rtrim(substr($reviewText, 0, -6)) . ' recommend.';
+                            }
+                        @endphp
                         <blockquote class="text-[15.5px] sm:text-[16px] text-slate-800 font-sans leading-relaxed italic">
-                            &ldquo;{{ trim($review->review) }}&rdquo;
+                            &ldquo;{{ $reviewText }}&rdquo;
                         </blockquote>
                     </div>
                 </div>

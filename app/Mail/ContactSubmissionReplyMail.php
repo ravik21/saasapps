@@ -34,6 +34,7 @@ class ContactSubmissionReplyMail extends Mailable
     {
         return new Content(
             view: 'emails.contact-submissions.reply',
+            text: 'emails.contact-submissions.reply-text',
         );
     }
 }

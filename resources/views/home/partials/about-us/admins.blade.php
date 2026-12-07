@@ -28,8 +28,9 @@
         </h2>
         <p class="text-sm sm:text-base text-gray-300 leading-relaxed mt-4 lg:mt-6">
             Founded in 2014 and based in India, we are a founder-led software company focused on long-term partnerships,
-            thoughtful execution, and dependable delivery. Our team specializes in {{ $servicesList }}, helping companies
-            modernize operations and launch products that are practical, scalable, and built to last.
+            thoughtful execution, and dependable delivery. Our team specializes in custom software engineering, SaaS
+            platforms, and web applications—helping companies modernize operations and launch products that are
+            practical, scalable, and built to last.
         </p>
         <p class="text-sm sm:text-base text-gray-300 leading-relaxed mt-3">
             We lead with engineering discipline, clear communication, and real ownership of outcomes. That means cleaner
@@ -60,9 +61,27 @@
                 @endif
                 <div
                     class="relative w-full aspect-[3/4] md:w-48 md:h-64 lg:w-60 lg:h-80 isolate rounded-2xl overflow-hidden @if ($index === 0) md:before:absolute md:before:inset-0 md:before:bg-gray-100/10 md:before:-rotate-6 md:before:rounded-2xl md:before:-z-10 md:before:-ml-4 md:before:mr-4 after:absolute after:inset-0 after:border after:border-gray-100/10 after:rounded-2xl @else md:before:absolute md:before:inset-0 md:before:bg-gray-100/10 md:before:rotate-6 md:before:rounded-2xl md:before:-z-10 after:absolute after:inset-0 after:border after:border-gray-100/10 after:rounded-2xl @endif shadow-lg">
-                      <img src="{{ $admin->avatar ? $admin->avatar : asset('images/default-avatar.png') }}"
-                          class="rounded-2xl select-none w-full h-full object-cover"
-                          loading="lazy" draggable="false" alt="{{ $admin->name }}">
+                    @if ($admin->avatar)
+                        <img src="{{ $admin->avatar }}"
+                            class="rounded-2xl select-none w-full h-full object-cover"
+                            loading="lazy" draggable="false" alt="{{ $admin->name }}">
+                    @else
+                        @php
+                            $initials = collect(explode(' ', trim($admin->name ?? 'SA')))
+                                ->filter()
+                                ->map(fn ($part) => strtoupper(substr($part, 0, 1)))
+                                ->take(2)
+                                ->implode('');
+                        @endphp
+                        <div class="w-full h-full rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-gray-950 flex flex-col items-center justify-center p-6 text-center select-none">
+                            <div class="size-20 sm:size-24 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shadow-inner">
+                                <span class="font-serif-display text-2xl sm:text-3xl text-white tracking-wider">{{ $initials }}</span>
+                            </div>
+                            <span class="mt-4 text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400">
+                                {{ $admin->designation ?? 'Leadership' }}
+                            </span>
+                        </div>
+                    @endif
                 </div>
                 <figcaption class="mt-3 sm:mt-5 text-center md:text-left">
                     <p class="text-sm sm:text-base font-medium text-white truncate">

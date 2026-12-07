@@ -28,6 +28,7 @@ class NewContactSubmissionNotification extends Mailable
     {
         return new Content(
             view: 'emails.contact-submissions.new',
+            text: 'emails.contact-submissions.new-text',
         );
     }
 }

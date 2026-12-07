@@ -135,7 +135,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="{{ route('admin.training.enrollments', ['trainee' => $trainee->id]) }}" class="badge-count-pill text-decoration-none" style="font-size: 11.5px;">
+                                    <a href="{{ route('admin.training.enrollments', ['trainee' => $trainee->id]) }}" class="badge-count-pill text-decoration-none text-nowrap" style="font-size: 11.5px;">
                                         {{ $courseCount }} assigned
                                     </a>
                                 </td>

@@ -392,7 +392,7 @@
 
             /* Hero Section */
             .review-hero-section {
-                padding: 60px 20px;
+                padding: 120px 20px 60px;
             }
 
             .review-hero-container {
@@ -565,7 +565,7 @@
 
             @media (max-width: 767px) {
                 .review-hero-section {
-                    padding: 40px 16px;
+                    padding: 104px 16px 40px;
                 }
 
                 .review-hero-badge {

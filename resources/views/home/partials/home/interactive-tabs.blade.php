@@ -8,7 +8,7 @@
                     description: 'Whether working in cloud web apps or legacy desktop software, our recorder compiles annotated screenshots and instructions in real-time.',
                     badge: 'Autocapture',
                     features: ['Background click detection', 'Instant screenshot cropping', 'Automatic step numbering'],
-                    mockupTitle: 'Scribe Autocapture Engine',
+                    mockupTitle: 'SaaSApps Engineering Engine',
                     status: 'Capturing active (3 events recorded)'
                 },
                 redact: {

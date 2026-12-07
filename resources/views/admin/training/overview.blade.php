@@ -126,7 +126,7 @@
                                 Latest accounts assigned the Trainee role
                             </p>
                         </div>
-                        <a href="{{ route('admin.training.trainees') }}" class="text-decoration-none fw-medium" style="font-size: 12.5px; color: #0F172A;">
+                        <a href="{{ route('admin.training.trainees') }}" class="text-decoration-none fw-medium text-nowrap flex-shrink-0" style="font-size: 12.5px; color: #0F172A;">
                             View all &rarr;
                         </a>
                     </div>
@@ -182,7 +182,7 @@
                                 Latest trainee course assignments
                             </p>
                         </div>
-                        <a href="{{ route('admin.training.enrollments') }}" class="text-decoration-none fw-medium" style="font-size: 12.5px; color: #0F172A;">
+                        <a href="{{ route('admin.training.enrollments') }}" class="text-decoration-none fw-medium text-nowrap flex-shrink-0" style="font-size: 12.5px; color: #0F172A;">
                             View all &rarr;
                         </a>
                     </div>

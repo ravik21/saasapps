@@ -25,8 +25,14 @@
                                     </svg>
                                 @endfor
                             </div>
+                            @php
+                                $caseReviewText = trim($case->review);
+                                if (str_ends_with($caseReviewText, 'recomm')) {
+                                    $caseReviewText = rtrim(substr($caseReviewText, 0, -6)) . ' recommend.';
+                                }
+                            @endphp
                             <blockquote class="font-serif-display text-lg text-ink leading-relaxed">
-                                &ldquo;{{ $case->review }}&rdquo;
+                                &ldquo;{{ $caseReviewText }}&rdquo;
                             </blockquote>
                         </div>
                         <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs">

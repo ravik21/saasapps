@@ -12,7 +12,7 @@
                     <img id="LogoSm" src="/images/logo-sm.png" alt="SaaSApps" class="h-44 d-none">
                 </a>
             </div>
-            <button class="btn btn-sm btn-close sidebar-toggle border ms-auto d-lg-none" type="button" @click="sidebarOpen = false" aria-label="Close navigation sidebar" style="width: 32px; height: 32px;"></button>
+            <button class="btn btn-sm btn-close admin-drawer-close border ms-auto d-lg-none" type="button" @click="sidebarOpen = false" aria-label="Close navigation sidebar" style="width: 32px; height: 32px;"></button>
             <a class="ms-auto d-lg-inline-flex d-none menu-toggle shadow-sm align-items-center justify-content-center mini-btn"
                 href="javascript:void(0)" title="Sidebar Toggle">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"

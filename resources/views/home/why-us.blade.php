@@ -96,7 +96,7 @@
                                 </div>
                             </div>
 
-                            <div class="absolute -top-4 -right-3 sm:-right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 sm:p-3.5 border border-slate-200 shadow-md flex items-center gap-3">
+                            <div class="absolute top-14 -right-3 sm:-right-5 bg-white/95 backdrop-blur-sm rounded-xl p-3 sm:p-3.5 border border-slate-200 shadow-md flex items-center gap-3">
                                 <div class="size-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">
                                     2.4x
                                 </div>

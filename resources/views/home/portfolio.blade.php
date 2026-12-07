@@ -54,23 +54,35 @@
                 ],
             ];
 
-            // If database projects exist, merge them
-            $combinedProjects = $showcaseProjects;
+            // Use database projects as primary source; fall back to curated showcase only if DB is empty
+            $combinedProjects = [];
             if (isset($projects) && $projects->count() > 0) {
                 foreach ($projects as $dbProject) {
+                    $catLower = strtolower($dbProject->category ?? '');
+                    $slug = 'saas';
+                    if (str_contains($catLower, 'mobile') || str_contains($catLower, 'health') || str_contains($catLower, 'wellness')) {
+                        $slug = 'mobile';
+                    } elseif (str_contains($catLower, 'ai') || str_contains($catLower, 'automation')) {
+                        $slug = 'ai';
+                    } elseif (str_contains($catLower, 'web') || str_contains($catLower, 'telemedicine') || str_contains($catLower, 'commerce')) {
+                        $slug = 'web';
+                    }
+
                     $combinedProjects[] = [
                         'name' => $dbProject->name,
-                        'domain' => $dbProject->link ? parse_url($dbProject->link, PHP_URL_HOST) ?? 'saasapps.io' : 'saasapps.io',
-                        'category' => 'Custom Software',
-                        'category_slug' => 'saas',
+                        'domain' => $dbProject->link ? (parse_url($dbProject->link, PHP_URL_HOST) ?? 'saasapps.io') : 'saasapps.io',
+                        'category' => $dbProject->category ?: 'Custom Software',
+                        'category_slug' => $slug,
                         'description' => strip_tags($dbProject->description ?? 'Custom software engineering project delivered with enterprise reliability.'),
                         'image' => $dbProject->image_url ?: (!empty($dbProject->images) && is_array($dbProject->images) ? asset($dbProject->images[0]) : null),
                         'link' => $dbProject->link ?: '#',
                         'technologies' => !empty($dbProject->technologies) ? $dbProject->technologies : (is_array($dbProject->technology) ? array_map(fn($t) => is_array($t) ? ($t['value'] ?? '') : $t, $dbProject->technology) : ['Laravel', 'Tailwind CSS', 'PHP']),
-                        'quote' => 'Delivered on schedule with robust backend architecture and full test coverage.',
-                        'highlight' => 'Production Deployment',
+                        'quote' => !empty($dbProject->review) ? strip_tags($dbProject->review) : 'Delivered on schedule with robust backend architecture and full test coverage.',
+                        'highlight' => $dbProject->client ?: 'Production Deployment',
                     ];
                 }
+            } else {
+                $combinedProjects = $showcaseProjects;
             }
 
             // Category counts for interactive filter badges

@@ -76,7 +76,7 @@
             <div class="ref-wrap ref-showcase-grid">
                 <div class="ref-showcase-copy">
                     <h2>Our team runs on specialized intelligence.<span>Capture it.</span></h2>
-                    <div class="ref-benefits" role="list" aria-label="Scribe capabilities">
+                    <div class="ref-benefits" role="list" aria-label="SaaSApps capabilities">
                         <article role="listitem" :class="activeFeature === 0 ? 'is-current' : ''">
                             <i aria-hidden="true" :class="activeFeature === 0 ? 'is-active' : ''">•</i>
                             <div><h3><button type="button" id="capability-title-0" aria-controls="capability-description-0" :aria-expanded="activeFeature === 0" @click="selectFeature(0)" @keydown.arrow-down.prevent="selectFeature(1)" @keydown.arrow-up.prevent="selectFeature(2)">Capture workflows as your teams work</button></h3>
@@ -116,7 +116,7 @@
                             <div class="ref-guide-step is-muted"><i>2</i><span>Click “Reset SSO credentials”</span></div>
                         </div>
                     </div>
-                    <div class="ref-visual-state ref-network-visual" x-cloak x-show="activeFeature === 2" x-transition.opacity.duration.300ms role="img" aria-label="AI integration workflow connecting applications to Scribe">
+                    <div class="ref-visual-state ref-network-visual" x-cloak x-show="activeFeature === 2" x-transition.opacity.duration.300ms role="img" aria-label="AI integration workflow connecting applications to SaaSApps">
                     <div class="ref-network-canvas">
                         <svg class="ref-network-lines" viewBox="0 0 426 429" aria-hidden="true">
                             <path d="M92 96V164M213 96V219M334 96V164M92 164H334M58 264H170M256 264H368M213 305V429" />
@@ -190,9 +190,9 @@
                 </div>
             </div>
         </section>
-        <section class="ref-dark-values-section" aria-label="Scribe outcomes">
+        <section class="ref-dark-values-section" aria-label="SaaSApps outcomes">
             <div class="ref-wrap ref-dark-values">
-                <article><strong>95%</strong><span>leaders say Scribe enables <br class="hidden sm:inline">them to do more with less</span></article>
+                <article><strong>95%</strong><span>leaders say SaaSApps enables <br class="hidden sm:inline">them to do more with less</span></article>
                 <article><strong>5 days</strong><span>to build your AI roadmap</span></article>
                 <article><strong>71%</strong><span>better AI agent performance</span></article>
             </div>

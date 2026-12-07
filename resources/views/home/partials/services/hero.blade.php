@@ -1,5 +1,5 @@
-<section class="mt-8 mb-16 md:mt-32 md:mb-0">
-    <header class="max-w-250 mx-auto">
+<section class="pt-28 pb-16 md:pt-36 md:pb-0 px-6 sm:px-10">
+    <div class="max-w-250 mx-auto">
         <h1 class="relative text-heading-mobile-hero md:text-heading-xl font-sans-heading text-center">
             Software <span class="relative pl-3">Development<svg
                     class="absolute text-gray-900 w-[68px] md:w-[94px] left-0 -bottom-[14px] md:-bottom-[6px]"
@@ -15,7 +15,7 @@
         <p class="text-ui-17-normal leading-[150%] md:text-subtitle-md mt-6 text-center">
             From custom enterprise platforms to intelligent AI systems, we build scalable software solutions that drive business growth. Our development expertise spans web, mobile, cloud infrastructure, and emerging technologies.
         </p>
-    </header>
+    </div>
     <footer class="hidden md:block relative h-50 mt-24 overflow-hidden">
         <div class="absolute left-1/2 -translate-x-1/2">
             <svg width="1200" height="200" viewBox="0 0 1200 200" fill="none" xmlns="http://www.w3.org/2000/svg">

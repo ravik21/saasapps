@@ -97,12 +97,12 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2">
-                        <label class="form-label fw-semibold small text-uppercase">Max Marks *</label>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label fw-semibold small text-uppercase text-nowrap">Max Marks *</label>
                         <input type="number" name="max_marks" min="1" value="{{ old('max_marks', $assignment->max_marks) }}" required class="form-control rounded-3">
                     </div>
-                    <div class="col-md-2">
-                        <label class="form-label fw-semibold small text-uppercase">Passing Marks *</label>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label fw-semibold small text-uppercase text-nowrap">Passing Marks *</label>
                         <input type="number" name="passing_marks" min="0" value="{{ old('passing_marks', $assignment->passing_marks) }}" required class="form-control rounded-3">
                     </div>
                     <div class="col-md-2">

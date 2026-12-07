@@ -19,7 +19,7 @@
         <!-- Filters -->
         <div class="admin-card p-4 mb-4">
             <form method="GET" action="{{ route('admin.training.reports') }}" class="row g-3 align-items-end">
-                <div class="col-md-2">
+                <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                     <label class="form-label fw-semibold small text-uppercase">Course</label>
                     <select name="course" class="form-select rounded-3">
                         <option value="">All Courses</option>
@@ -28,7 +28,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-2">
+                <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                     <label class="form-label fw-semibold small text-uppercase">Trainee</label>
                     <select name="trainee" class="form-select rounded-3">
                         <option value="">All Trainees</option>
@@ -37,15 +37,15 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-2">
+                <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                     <label class="form-label fw-semibold small text-uppercase">From</label>
                     <input type="date" name="date_from" value="{{ $dateFrom }}" class="form-control rounded-3">
                 </div>
-                <div class="col-md-2">
+                <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                     <label class="form-label fw-semibold small text-uppercase">To</label>
                     <input type="date" name="date_to" value="{{ $dateTo }}" class="form-control rounded-3">
                 </div>
-                <div class="col-md-4 d-flex gap-2">
+                <div class="col-12 col-xl-4 d-flex gap-2">
                     <button type="submit" class="btn-primary-pill border-0 w-100 justify-content-center">Apply Filters</button>
                     <a href="{{ route('admin.training.reports') }}" class="btn-action-edit">Reset</a>
                 </div>
@@ -56,9 +56,23 @@
         <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
                 <div class="admin-card p-4 h-100">
-                    <span class="text-muted small d-block mb-1">Assignments &amp; Submissions</span>
+                    <span class="text-muted small d-block mb-1">Total Assignments</span>
+                    <div class="editorial-title fs-2 text-dark">{{ $totalAssignments }}</div>
+                    <div class="small text-muted">Configured across courses</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="admin-card p-4 h-100">
+                    <span class="text-muted small d-block mb-1">Total Submissions</span>
                     <div class="editorial-title fs-2 text-dark">{{ $totalSubmissions }}</div>
-                    <div class="small text-muted">{{ $totalAssignments }} assignments &middot; {{ $pendingReviews }} pending &middot; {{ $lateSubmissions }} late</div>
+                    <div class="small text-muted">{{ $lateSubmissions }} late submissions</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="admin-card p-4 h-100">
+                    <span class="text-muted small d-block mb-1">Pending Reviews</span>
+                    <div class="editorial-title fs-2 text-dark">{{ $pendingReviews }}</div>
+                    <div class="small text-muted">Awaiting instructor evaluation</div>
                 </div>
             </div>
             <div class="col-sm-6 col-xl-3">
@@ -67,58 +81,6 @@
                     <div class="editorial-title fs-2 text-dark">{{ $gradedSubmissions }}</div>
                     <div class="small text-muted">Evaluated assignment attempts</div>
                 </div>
-            </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="admin-card p-4 h-100">
-                    <span class="text-muted small d-block mb-1">Quiz Attempts</span>
-                    <div class="editorial-title fs-2 text-dark">{{ $quizAttemptsCount }}</div>
-                    <div class="small text-muted">{{ $totalQuizzes }} quizzes configured</div>
-                </div>
-            </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="admin-card p-4 h-100">
-                    <span class="text-muted small d-block mb-1">Average Quiz Score / Pass Rate</span>
-                    <div class="editorial-title fs-2 text-dark">{{ $averageQuizScore !== null ? $averageQuizScore . '%' : '—' }}</div>
-                    <div class="small text-muted">Pass rate: {{ $passRate !== null ? $passRate . '%' : 'Insufficient data' }}</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Weak Topic Identification -->
-        <div class="admin-card mb-4">
-            <div class="admin-card-header">
-                <h2 class="editorial-title mb-1" style="font-size: 1.25rem;">Weak Topic Identification</h2>
-                <p class="mb-0 text-muted" style="font-size: 12.5px;">Topics with at least 3 evaluated quiz responses, ordered by lowest accuracy.</p>
-            </div>
-            <div class="table-responsive">
-                <table class="table admin-table align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th>Topic</th>
-                            <th>Evaluated Responses</th>
-                            <th>Correct</th>
-                            <th>Incorrect</th>
-                            <th>Avg Marks</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($weakTopics as $topicRow)
-                            <tr>
-                                <td class="fw-semibold">{{ $topicRow->topic }}</td>
-                                <td>{{ $topicRow->total_responses }}</td>
-                                <td class="text-success">{{ $topicRow->correct_responses }}</td>
-                                <td class="text-danger">{{ $topicRow->incorrect_responses }}</td>
-                                <td>{{ round((float) $topicRow->avg_marks, 2) }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="py-4 text-center text-muted">
-                                    Insufficient evaluated topic data (requires at least 3 evaluated responses per topic).
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
             </div>
         </div>
 
@@ -134,7 +96,6 @@
                             <th>Course</th>
                             <th>Technology</th>
                             <th>Assignments</th>
-                            <th>Quizzes</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -143,11 +104,10 @@
                                 <td class="fw-semibold">{{ $cp->title }}</td>
                                 <td>{{ $cp->technology }}</td>
                                 <td>{{ $cp->assignments_count }}</td>
-                                <td>{{ $cp->quizzes_count }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="py-4 text-center text-muted">No courses available.</td>
+                                <td colspan="3" class="py-4 text-center text-muted">No courses available.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -166,8 +126,7 @@
                         <tr>
                             <th>Trainee</th>
                             <th>Assignment Submissions</th>
-                            <th>Evaluated Quizzes</th>
-                            <th>Average Quiz Score</th>
+                            <th>Graded Submissions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -175,12 +134,11 @@
                             <tr>
                                 <td class="fw-semibold">{{ $tp->name }}</td>
                                 <td>{{ $tp->submissions_count }}</td>
-                                <td>{{ $tp->evaluated_quizzes_count }}</td>
-                                <td>{{ $tp->avg_quiz_pct !== null ? $tp->avg_quiz_pct . '%' : '—' }}</td>
+                                <td>{{ $tp->graded_submissions_count }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="py-4 text-center text-muted">No trainees found.</td>
+                                <td colspan="3" class="py-4 text-center text-muted">No trainees found.</td>
                             </tr>
                         @endforelse
                     </tbody>

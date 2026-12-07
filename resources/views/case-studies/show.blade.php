@@ -12,7 +12,7 @@
                 How {{ ucwords(str_replace('-', ' ', $slug)) }} Standardized Workflows &amp; Accelerated Team Output
             </h1>
             <p class="text-lg sm:text-xl text-slate-600 mt-6 leading-relaxed">
-                Discover how modern teams replace tedious screen-sharing and fragmented Google Docs with automatic, verified standard operating procedures.
+                Discover how modern organizations partner with SaaSApps to build custom software, streamline operations, and ship reliable digital products.
             </p>
 
             <!-- Metrics Callout Strip -->
@@ -21,15 +21,15 @@
                 <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
                     <div class="p-3">
                         <div class="text-4xl font-serif-display font-bold text-brand-600">85%</div>
-                        <p class="text-xs text-slate-500 mt-2 font-medium">Faster New Hire Ramp</p>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">Faster Release Cycles</p>
                     </div>
                     <div class="p-3">
                         <div class="text-4xl font-serif-display font-bold text-emerald-600">3.5 hrs</div>
-                        <p class="text-xs text-slate-500 mt-2 font-medium">Saved per Employee/Wk</p>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">Saved per Team Member/Wk</p>
                     </div>
                     <div class="p-3">
                         <div class="text-4xl font-serif-display font-bold text-purple-600">100%</div>
-                        <p class="text-xs text-slate-500 mt-2 font-medium">SOP Verification Adherence</p>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">On-Time Sprint Delivery</p>
                     </div>
                 </div>
             </div>
@@ -39,21 +39,21 @@
                 <div>
                     <h2 class="font-serif-display text-2xl font-semibold text-ink">The Challenge</h2>
                     <p class="mt-3">
-                        Prior to implementing SaaSApps, teams relied on ad-hoc screenshares and static documents that became obsolete the moment internal software was updated. Senior operators spent more than 15 hours each week answering the same repetitive questions from junior teammates and cross-departmental leads.
+                        Prior to partnering with SaaSApps, the team relied on fragmented tools and manual workflows that slowed down releases and created operational bottlenecks as customer demand grew.
                     </p>
                 </div>
 
                 <div>
                     <h2 class="font-serif-display text-2xl font-semibold text-ink">The SaaSApps Implementation</h2>
                     <p class="mt-3">
-                        By rolling out the SaaSApps Chrome extension and desktop recorder across the organization, subject matter experts were able to capture their actual daily work in real time. Complex tasks in Salesforce, NetSuite, Jira, and internal portals were automatically turned into visual, annotated runbooks with zero manual editing.
+                        Our engineering team architected and delivered a scalable web platform with clean API integrations, automated background processing, and comprehensive test coverage tailored to their business workflows.
                     </p>
                 </div>
 
                 <!-- Testimonial Quote -->
                 <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 my-8">
                     <blockquote class="font-serif-display text-xl text-ink leading-relaxed italic">
-                        &ldquo;SaaSApps has fundamentally transformed how our team operates. It completely eliminated the repetitive onboarding questions that used to clog our Slack channels every single week.&rdquo;
+                        &ldquo;SaaSApps delivered a reliable, well-architected platform on schedule and gave our team the technical foundation needed to scale with confidence.&rdquo;
                     </blockquote>
                     <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/60">
                         <svg class="size-3.5 fill-current" viewBox="0 0 20 20">

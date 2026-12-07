@@ -116,28 +116,28 @@
                         <div>
                             <h2 class="font-serif-display text-xl sm:text-2xl font-normal text-slate-900 tracking-[-0.01em]">1. Agreement to Terms</h2>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm sm:text-[15px]">
-                                By installing our browser extension, downloading the desktop recorder, or accessing the SaaSApps platform, you agree to be bound by these Terms of Service and all incorporated policies. If you are accepting on behalf of an enterprise entity, you warrant that you have authority to bind that entity.
+                                By accessing the SaaSApps website, client portals, or software services, you agree to be bound by these Terms of Service and all incorporated policies. If you are accepting on behalf of an organization, you warrant that you have authority to bind that entity.
                             </p>
                         </div>
 
                         <div class="pt-6 border-t border-slate-100">
                             <h2 class="font-serif-display text-xl sm:text-2xl font-normal text-slate-900 tracking-[-0.01em]">2. License &amp; Permitted Use</h2>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm sm:text-[15px]">
-                                SaaSApps grants you a non-exclusive, non-transferable, revocable license to record, edit, standardize, and share internal standard operating procedures for your organization's business purposes, subject to your subscription plan's seat limits and terms.
+                                SaaSApps grants you a non-exclusive, non-transferable, revocable license to access and use our web applications, client portals, and training resources for your organization's authorized business purposes, subject to your applicable agreement and terms.
                             </p>
                         </div>
 
                         <div class="pt-6 border-t border-slate-100">
                             <h2 class="font-serif-display text-xl sm:text-2xl font-normal text-slate-900 tracking-[-0.01em]">3. Intellectual Property Rights</h2>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm sm:text-[15px]">
-                                You retain sole and exclusive ownership of all content, workflow documentation, screenshots, and procedural assets captured through our software. SaaSApps claims no ownership rights over your organizational procedures.
+                                You retain sole and exclusive ownership of all proprietary content, source code deliverables, and business data provided or commissioned under your agreement. SaaSApps claims no ownership rights over your organizational data.
                             </p>
                         </div>
 
                         <div class="pt-6 border-t border-slate-100">
                             <h2 class="font-serif-display text-xl sm:text-2xl font-normal text-slate-900 tracking-[-0.01em]">4. Service Level Agreements &amp; Uptime</h2>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm sm:text-[15px]">
-                                Enterprise accounts benefit from our 99.99% operational availability commitment, backed by service credits described in our Enterprise Master Services Agreement.
+                                Service availability, maintenance windows, and support response commitments are governed by your applicable Statement of Work or Master Services Agreement.
                             </p>
                         </div>
 

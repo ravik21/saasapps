@@ -50,7 +50,7 @@
                                 <img id="LogoSm" src="/images/logo-sm.png" alt="SaaSApps" class="h-44 d-none">
                             </a>
                         </div>
-                        <button class="btn btn-sm btn-close sidebar-toggle border ms-auto d-lg-none" type="button" @click="sidebarOpen = false" aria-label="Close navigation sidebar" style="width: 32px; height: 32px;"></button>
+                        <button class="btn btn-sm btn-close admin-drawer-close border ms-auto d-lg-none" type="button" @click="sidebarOpen = false" aria-label="Close navigation sidebar" style="width: 32px; height: 32px;"></button>
                     </div>
 
                     <div class="px-3 mb-2">

@@ -65,9 +65,9 @@
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Team Size / Service</label>
                                 <select name="service" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                                    <option value="Enterprise Demo (50+ seats)">Enterprise Demo (50+ seats)</option>
-                                    <option value="Pro Team (5-50 seats)">Pro Team (5-50 seats)</option>
-                                    <option value="AI Integration & MCP">AI Integration & MCP</option>
+                                    <option value="Enterprise Software Consultation">Enterprise Software Consultation</option>
+                                    <option value="Dedicated Engineering Team">Dedicated Engineering Team</option>
+                                    <option value="AI & Workflow Automation">AI &amp; Workflow Automation</option>
                                     <option value="Custom Consultation">Custom Consultation</option>
                                 </select>
                             </div>
@@ -75,18 +75,18 @@
 
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Subject</label>
-                            <input type="text" name="subject" value="{{ old('subject', 'Request for Demo') }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <input type="text" name="subject" value="{{ old('subject', 'Project Consultation Request') }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Tell us about your team's workflow</label>
-                            <textarea name="message" rows="3" required placeholder="What tools do you use? What workflows are you looking to document and optimize?" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">{{ old('message') }}</textarea>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Tell us about your project</label>
+                            <textarea name="message" rows="3" required placeholder="Tell us about your software goals, timeline, and technical requirements..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">{{ old('message') }}</textarea>
                             @error('message') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="pt-2">
                             <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-slate-900 text-white text-sm font-semibold transition-all shadow-sm hover:scale-[1.01] active:scale-[0.99]">
-                                Submit Demo Request
+                                Submit Request
                             </button>
                             <p class="text-[11px] text-slate-400 text-center mt-2.5">
                                 By submitting, you agree to our privacy policy. We will never share your email.

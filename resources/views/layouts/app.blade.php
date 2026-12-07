@@ -28,7 +28,7 @@
         <!-- Modern Vite Pipeline (Tailwind v3 + Design Tokens) -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-        <link rel="stylesheet" href="/css/custom.css">
+        <link rel="stylesheet" href="/css/custom.css?v={{ filemtime(public_path('css/custom.css')) }}">
 
         @stack('styles')
     </head>
