@@ -182,6 +182,14 @@ class UserAndPermissionSeeder extends Seeder
                 'avatar' => '/images/teams/daman.jpeg',
             ],
             [
+                'name' => 'Sagar Kashyap',
+                'email' => 'sagar.kashyap@saasappsindia.com',
+                'designation' => 'Jr. Developer',
+                'password' => Hash::make('12345678'),
+                'role' => 'Developer',
+                'avatar' => '/images/teams/sagar-kashyap.jpeg',
+            ],
+            [
                 'name' => 'Arun Rana',
                 'email' => 'arun.rana@saasappsindia.com',
                 'designation' => 'Jr. Developer',
