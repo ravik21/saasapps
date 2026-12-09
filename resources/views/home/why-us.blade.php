@@ -429,8 +429,7 @@
                             </p>
                             <!-- Tech Tags -->
                             <div class="mt-5 flex flex-wrap gap-1.5 font-sans">
-                                <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Swift</span>
-                                <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Kotlin</span>
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Vue js</span>
                                 <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">React Native</span>
                             </div>
                         </div>
@@ -462,7 +461,6 @@
                             <div class="mt-5 flex flex-wrap gap-1.5 font-sans">
                                 <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">OpenAI</span>
                                 <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Python</span>
-                                <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">LangChain</span>
                             </div>
                         </div>
                         <div class="mt-8 pt-6 border-t border-slate-100">
