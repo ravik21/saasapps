@@ -7,6 +7,8 @@ use App\Models\TrainingAssignment;
 use App\Models\TrainingAssignmentSubmission;
 use App\Models\TrainingEnrollment;
 use App\Models\TrainingLessonProgress;
+use App\Models\TrainingQuiz;
+use App\Models\TrainingQuizAttempt;
 use App\Services\TrainingProgressService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -163,6 +165,18 @@ class PortalController extends Controller
             ? TrainingAssignment::published()->whereIn('training_course_id', $enrolledCourseIds)->count()
             : 0;
 
+        $quizAttempts = Schema::hasTable('training_quiz_attempts')
+            ? TrainingQuizAttempt::query()
+                ->with(['quiz.course'])
+                ->where('user_id', $user->id)
+                ->latest('started_at')
+                ->get()
+            : collect();
+
+        $publishedQuizzesCount = Schema::hasTable('training_quizzes') && ! empty($enrolledCourseIds)
+            ? TrainingQuiz::published()->whereIn('training_course_id', $enrolledCourseIds)->count()
+            : 0;
+
         return view('trainee.progress', [
             'user' => $user,
             'overallProgress' => $overallProgress,
@@ -171,6 +185,8 @@ class PortalController extends Controller
             'courseProgress' => $enrollments,
             'assignmentSubmissions' => $assignmentSubmissions,
             'publishedAssignmentsCount' => $publishedAssignmentsCount,
+            'quizAttempts' => $quizAttempts,
+            'publishedQuizzesCount' => $publishedQuizzesCount,
         ]);
     }
 }

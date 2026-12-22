@@ -234,6 +234,13 @@
                                 </a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.training.quizzes*') || request()->routeIs('admin.training.quiz-attempts*') ? 'active' : '' }}"
+                                   @click="if (window.innerWidth < 992) sidebarOpen = false"
+                                   href="{{ route('admin.training.quizzes.index') }}">
+                                    Quizzes
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('admin.training.submissions*') ? 'active' : '' }}"
                                    @click="if (window.innerWidth < 992) sidebarOpen = false"
                                    href="{{ route('admin.training.submissions.index') }}">

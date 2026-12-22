@@ -84,6 +84,38 @@
             </div>
         </div>
 
+        <!-- Quiz KPI Grid -->
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="admin-card p-4 h-100">
+                    <span class="text-muted small d-block mb-1">Total Quizzes</span>
+                    <div class="editorial-title fs-2 text-dark">{{ $totalQuizzes }}</div>
+                    <div class="small text-muted">Configured across courses</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="admin-card p-4 h-100">
+                    <span class="text-muted small d-block mb-1">Quiz Attempts</span>
+                    <div class="editorial-title fs-2 text-dark">{{ $totalQuizAttempts }}</div>
+                    <div class="small text-muted">Total trainee quiz attempts</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="admin-card p-4 h-100">
+                    <span class="text-muted small d-block mb-1">Passed Quiz Attempts</span>
+                    <div class="editorial-title fs-2 text-dark">{{ $passedQuizAttempts }}</div>
+                    <div class="small text-muted">Met or exceeded passing marks</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="admin-card p-4 h-100">
+                    <span class="text-muted small d-block mb-1">Avg. Quiz Score</span>
+                    <div class="editorial-title fs-2 text-dark">{{ $avgQuizScore }}%</div>
+                    <div class="small text-muted">Across evaluated attempts</div>
+                </div>
+            </div>
+        </div>
+
         <!-- Course-wise & Trainee-wise -->
         <div class="admin-card">
             <div class="admin-card-header">
@@ -96,6 +128,7 @@
                             <th>Course</th>
                             <th>Technology</th>
                             <th>Assignments</th>
+                            <th>Quizzes</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -104,10 +137,11 @@
                                 <td class="fw-semibold">{{ $cp->title }}</td>
                                 <td>{{ $cp->technology }}</td>
                                 <td>{{ $cp->assignments_count }}</td>
+                                <td>{{ $cp->quizzes_count }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="py-4 text-center text-muted">No courses available.</td>
+                                <td colspan="4" class="py-4 text-center text-muted">No courses available.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -127,6 +161,8 @@
                             <th>Trainee</th>
                             <th>Assignment Submissions</th>
                             <th>Graded Submissions</th>
+                            <th>Quiz Attempts</th>
+                            <th>Avg. Quiz Score</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -135,10 +171,12 @@
                                 <td class="fw-semibold">{{ $tp->name }}</td>
                                 <td>{{ $tp->submissions_count }}</td>
                                 <td>{{ $tp->graded_submissions_count }}</td>
+                                <td>{{ $tp->quiz_attempts_count }}</td>
+                                <td>{{ $tp->avg_quiz_percentage !== null ? $tp->avg_quiz_percentage . '%' : '—' }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="py-4 text-center text-muted">No trainees found.</td>
+                                <td colspan="5" class="py-4 text-center text-muted">No trainees found.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -147,6 +185,53 @@
             @if ($traineePerformance->hasPages())
                 <div class="p-3 border-top">{{ $traineePerformance->links() }}</div>
             @endif
+        </div>
+
+        <!-- Recent Quiz Attempts -->
+        <div class="admin-card mt-4">
+            <div class="admin-card-header">
+                <h2 class="editorial-title mb-0" style="font-size: 1.25rem;">Recent Quiz Attempts</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table admin-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Trainee</th>
+                            <th>Quiz</th>
+                            <th>Course</th>
+                            <th>Score</th>
+                            <th>Result</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($recentQuizAttempts as $qa)
+                            <tr>
+                                <td class="fw-semibold">{{ $qa->user?->name }}</td>
+                                <td>{{ $qa->quiz?->title }}</td>
+                                <td>{{ $qa->quiz?->course?->title }}</td>
+                                <td>{{ $qa->score }} / {{ $qa->total_marks }} ({{ number_format($qa->percentage, 1) }}%)</td>
+                                <td>
+                                    @if ($qa->is_passed === true)
+                                        <span class="badge rounded-pill px-2 py-1" style="background-color: #ECFDF5; color: #047857; font-size: 11px;">Passed</span>
+                                    @elseif ($qa->is_passed === false)
+                                        <span class="badge rounded-pill px-2 py-1" style="background-color: #FEF2F2; color: #B91C1C; font-size: 11px;">Failed</span>
+                                    @else
+                                        <span class="text-muted small">{{ ucfirst(str_replace('_', ' ', $qa->status)) }}</span>
+                                    @endif
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ route('admin.training.quiz-attempts.show', $qa) }}" class="btn-action-edit" style="font-size: 12px !important;">View</a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="py-4 text-center text-muted">No quiz attempts recorded yet.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </x-app-layout>

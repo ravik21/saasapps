@@ -179,6 +179,8 @@
                         @if (! $assignmentCardRendered && isset($linkedAssignments) && $linkedAssignments->isNotEmpty())
                             @include('trainee.learn._linked_assignments')
                         @endif
+
+                        @include('trainee.learn._linked_quizzes')
                     </div>
 
                     @if ($lesson->resource_path)

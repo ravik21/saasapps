@@ -6,11 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\TrainingAssignment;
 use App\Models\TrainingAssignmentSubmission;
 use App\Models\TrainingCourse;
+use App\Models\TrainingQuizAttempt;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -145,5 +148,86 @@ class SubmissionReviewController extends Controller
         $downloadName = basename($submission->original_filename ?: $submission->file_path);
 
         return Storage::disk('local')->download($submission->file_path, $downloadName);
+    }
+
+    /**
+     * Show a trainee's quiz attempt for Admin inspection and manual grading of subjective answers.
+     */
+    public function showQuizAttempt(TrainingQuizAttempt $attempt): View
+    {
+        $attempt->load([
+            'quiz.course',
+            'quiz.module',
+            'quiz.lesson',
+            'quiz.questions.options',
+            'user',
+            'evaluator',
+            'answers',
+        ]);
+
+        $answersByQuestion = $attempt->answers->keyBy('training_question_id');
+
+        return view('admin.training.quizzes.attempt', compact('attempt', 'answersByQuestion'));
+    }
+
+    /**
+     * Evaluate (grade subjective questions and finalize) a trainee quiz attempt.
+     */
+    public function evaluateQuizAttempt(Request $request, TrainingQuizAttempt $attempt): RedirectResponse
+    {
+        $attempt->loadMissing(['quiz.questions', 'answers']);
+
+        $validated = $request->validate([
+            'marks' => ['nullable', 'array'],
+            'marks.*' => ['nullable', 'numeric', 'min:0'],
+            'reviewer_feedback' => ['nullable', 'array'],
+            'reviewer_feedback.*' => ['nullable', 'string', 'max:2000'],
+            'feedback' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        DB::transaction(function () use ($request, $attempt, $validated) {
+            $answersByQuestion = $attempt->answers->keyBy('training_question_id');
+            $totalScore = 0.0;
+
+            foreach ($attempt->quiz->questions as $question) {
+                $answer = $answersByQuestion->get($question->id);
+                if (! $answer) {
+                    continue;
+                }
+
+                if ($answer->needs_manual_review || ! $question->isObjective()) {
+                    $awarded = isset($validated['marks'][$question->id])
+                        ? min((float) $validated['marks'][$question->id], (float) $question->marks)
+                        : (float) ($answer->marks_awarded ?? 0);
+
+                    $answer->update([
+                        'marks_awarded' => $awarded,
+                        'is_correct' => $awarded >= (float) $question->marks,
+                        'needs_manual_review' => false,
+                        'reviewer_feedback' => $validated['reviewer_feedback'][$question->id] ?? $answer->reviewer_feedback,
+                    ]);
+                }
+
+                $totalScore += (float) ($answer->fresh()->marks_awarded ?? 0);
+            }
+
+            $totalMarks = (int) ($attempt->total_marks ?: $attempt->quiz->total_marks);
+            $percentage = $totalMarks > 0 ? round(($totalScore / $totalMarks) * 100, 2) : 0;
+
+            $attempt->update([
+                'score' => round($totalScore, 2),
+                'total_marks' => $totalMarks,
+                'percentage' => $percentage,
+                'is_passed' => $totalScore >= (float) $attempt->quiz->passing_marks,
+                'status' => TrainingQuizAttempt::STATUS_EVALUATED,
+                'evaluated_by' => $request->user()->id,
+                'evaluated_at' => now(),
+                'feedback' => $validated['feedback'] ?? $attempt->feedback,
+            ]);
+        });
+
+        return redirect()
+            ->route('admin.training.quiz-attempts.show', $attempt)
+            ->with('success', 'Quiz attempt evaluation saved.');
     }
 }

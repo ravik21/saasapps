@@ -7,6 +7,7 @@ use App\Models\TrainingAssignmentSubmission;
 use App\Models\TrainingCourse;
 use App\Models\TrainingEnrollment;
 use App\Models\TrainingLesson;
+use App\Models\TrainingQuizAttempt;
 use App\Models\User;
 use App\Services\TrainingProgressService;
 use Illuminate\Http\RedirectResponse;
@@ -74,6 +75,15 @@ class LearningController extends Controller
             });
 
         $assignments = $course->assignments()->published()->with(['module', 'lesson'])->get();
+        $quizzes = $course->quizzes()->published()->with(['module', 'lesson'])->withCount('questions')->get();
+        $quizAttemptsByQuiz = $quizzes->isNotEmpty()
+            ? TrainingQuizAttempt::query()
+                ->where('user_id', $user->id)
+                ->whereIn('training_quiz_id', $quizzes->pluck('id')->all())
+                ->orderByDesc('attempt_number')
+                ->get()
+                ->groupBy('training_quiz_id')
+            : collect();
 
         return view('trainee.learn.course', compact(
             'course',
@@ -82,7 +92,9 @@ class LearningController extends Controller
             'courseProgress',
             'completedLessonIds',
             'continueLesson',
-            'assignments'
+            'assignments',
+            'quizzes',
+            'quizAttemptsByQuiz'
         ));
     }
 
@@ -148,6 +160,22 @@ class LearningController extends Controller
                 ->groupBy('training_assignment_id')
             : collect();
 
+        $linkedQuizzes = $lesson->quizzes()
+            ->published()
+            ->withCount('questions')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $attemptsByQuiz = $linkedQuizzes->isNotEmpty()
+            ? TrainingQuizAttempt::query()
+                ->where('user_id', $user->id)
+                ->whereIn('training_quiz_id', $linkedQuizzes->pluck('id')->all())
+                ->orderByDesc('attempt_number')
+                ->get()
+                ->groupBy('training_quiz_id')
+            : collect();
+
         return view('trainee.learn.lesson', compact(
             'course',
             'enrollment',
@@ -160,7 +188,9 @@ class LearningController extends Controller
             'nextLesson',
             'isCompleted',
             'linkedAssignments',
-            'submissionsByAssignment'
+            'submissionsByAssignment',
+            'linkedQuizzes',
+            'attemptsByQuiz'
         ));
     }
 

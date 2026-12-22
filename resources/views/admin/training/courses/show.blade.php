@@ -70,6 +70,9 @@
                     <a href="{{ route('admin.training.assignments.create', ['course' => $course->id]) }}" class="btn-action-edit">
                         + Assignment
                     </a>
+                    <a href="{{ route('admin.training.quizzes.create', ['course' => $course->id]) }}" class="btn-action-edit">
+                        + Quiz
+                    </a>
                     <a href="{{ route('admin.training.courses.edit', $course) }}" class="btn-action-edit">
                         Edit Course
                     </a>

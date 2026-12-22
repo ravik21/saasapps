@@ -157,5 +157,67 @@
                 </table>
             </div>
         </div>
+
+        <!-- Quiz Attempts & Scores -->
+        <div class="admin-card mt-4">
+            <div class="admin-card-header d-flex justify-content-between align-items-center">
+                <h2 class="editorial-title mb-0" style="font-size: 1.25rem;">Quiz Attempts &amp; Scores</h2>
+                <span class="badge-count-pill">{{ $publishedQuizzesCount ?? 0 }} available</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table admin-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Quiz</th>
+                            <th>Course</th>
+                            <th>Attempt</th>
+                            <th>Status</th>
+                            <th>Score</th>
+                            <th>Result</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($quizAttempts ?? [] as $qa)
+                            <tr>
+                                <td class="fw-semibold">{{ $qa->quiz?->title }}</td>
+                                <td>{{ $qa->quiz?->course?->title }}</td>
+                                <td>#{{ $qa->attempt_number }}</td>
+                                <td><span class="badge-count-pill" style="font-size: 11px;">{{ ucfirst(str_replace('_', ' ', $qa->status)) }}</span></td>
+                                <td>
+                                    @if ($qa->status === \App\Models\TrainingQuizAttempt::STATUS_IN_PROGRESS)
+                                        —
+                                    @else
+                                        {{ $qa->score }} / {{ $qa->total_marks }} ({{ number_format($qa->percentage, 1) }}%)
+                                    @endif
+                                </td>
+                                <td>
+                                    @if ($qa->is_passed === true)
+                                        <span class="badge rounded-pill px-2 py-1" style="background-color: #ECFDF5; color: #047857; font-size: 11px;">Passed</span>
+                                    @elseif ($qa->is_passed === false)
+                                        <span class="badge rounded-pill px-2 py-1" style="background-color: #FEF2F2; color: #B91C1C; font-size: 11px;">Failed</span>
+                                    @else
+                                        <span class="text-muted small">Pending</span>
+                                    @endif
+                                </td>
+                                <td class="text-end">
+                                    @if ($qa->quiz && $qa->quiz->course)
+                                        @if ($qa->status === \App\Models\TrainingQuizAttempt::STATUS_IN_PROGRESS)
+                                            <a href="{{ route('training.my-courses.quizzes.attempt', [$qa->quiz->course, $qa->quiz, $qa]) }}" class="btn-primary-pill" style="font-size: 12px !important;">Resume</a>
+                                        @else
+                                            <a href="{{ route('training.my-courses.quizzes.result', [$qa->quiz->course, $qa->quiz, $qa]) }}" class="btn-action-edit" style="font-size: 12px !important;">View Result</a>
+                                        @endif
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-4 text-center text-muted">No quiz attempts recorded yet.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </x-trainee-layout>
