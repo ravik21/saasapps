@@ -140,4 +140,19 @@ class TraineeController extends Controller
             ->route('admin.training.trainees')
             ->with('success', 'Trainee updated successfully.');
     }
+
+    public function destroy(Request $request, User $trainee): RedirectResponse
+    {
+        abort_unless($trainee->hasRole('Trainee'), 404);
+
+        if ($request->user()?->id === $trainee->id) {
+            return back()->with('error', 'You cannot delete your own account.');
+        }
+
+        $trainee->delete();
+
+        return redirect()
+            ->route('admin.training.trainees')
+            ->with('success', 'Trainee deleted successfully.');
+    }
 }

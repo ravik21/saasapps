@@ -18,8 +18,6 @@
         <!-- Modern Vite Pipeline (Tailwind v3 + Alpine.js) -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-        <link rel="stylesheet" href="/css/custom.css">
-
         @stack('styles')
     </head>
 

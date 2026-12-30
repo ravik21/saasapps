@@ -25,13 +25,54 @@
                 </p>
             </div>
 
-            <form method="POST" action="{{ route('admin.training.enrollments.store') }}" class="p-4">
+            <form method="POST"
+                  action="{{ route('admin.training.enrollments.store') }}"
+                  class="p-4"
+                  x-data="{
+                      selectedTraineeId: @js((string) old('user_id', $selectedTraineeId ?? '')),
+                      activeEnrollments: @js((object) ($activeEnrollmentsByTrainee ?? [])),
+                      eligibleCourseIds: @js($eligibleCourses->pluck('id')->map(fn ($id) => (int) $id)->values()->all()),
+                      selectedCourseIds: @js(array_values(array_map('intval', (array) old('course_ids', [])))),
+                      isEnrolled(courseId) {
+                          if (!this.selectedTraineeId) return false;
+                          const enrolled = this.activeEnrollments[String(this.selectedTraineeId)] || [];
+                          return enrolled.includes(Number(courseId));
+                      },
+                      isSelected(courseId) {
+                          return this.isEnrolled(courseId) || this.selectedCourseIds.includes(Number(courseId));
+                      },
+                      toggleCourse(courseId, checked) {
+                          if (this.isEnrolled(courseId)) return;
+                          const id = Number(courseId);
+                          if (checked) {
+                              if (!this.selectedCourseIds.includes(id)) {
+                                  this.selectedCourseIds.push(id);
+                              }
+                          } else {
+                              this.selectedCourseIds = this.selectedCourseIds.filter(item => item !== id);
+                          }
+                      },
+                      onTraineeChange() {
+                          if (!this.selectedTraineeId) return;
+                          const enrolled = this.activeEnrollments[String(this.selectedTraineeId)] || [];
+                          this.selectedCourseIds = this.selectedCourseIds.filter(id => !enrolled.includes(id));
+                      },
+                      hasAvailableCourses() {
+                          return this.eligibleCourseIds.some(id => !this.isEnrolled(id));
+                      }
+                  }"
+                  x-init="onTraineeChange()">
                 @csrf
 
                 <div class="row g-4">
                     <div class="col-md-6">
                         <label for="user_id" class="form-label fw-semibold small text-uppercase">Trainee *</label>
-                        <select id="user_id" name="user_id" class="form-select rounded-3" required>
+                        <select id="user_id"
+                                name="user_id"
+                                x-model="selectedTraineeId"
+                                @change="onTraineeChange()"
+                                class="form-select rounded-3"
+                                required>
                             <option value="">Select a trainee...</option>
                             @foreach ($trainees as $trainee)
                                 <option value="{{ $trainee->id }}" @selected((string) old('user_id', $selectedTraineeId) === (string) $trainee->id)>
@@ -58,19 +99,37 @@
                             <div class="row g-2">
                                 @foreach ($eligibleCourses as $course)
                                     <div class="col-md-6 col-lg-4">
-                                        <label class="d-flex align-items-start gap-2.5 p-3 rounded-3 border bg-white w-100" style="cursor: pointer; border-color: #E2E8F0 !important;">
+                                        <label class="d-flex align-items-start gap-2.5 p-3 rounded-3 border w-100"
+                                               :class="isEnrolled({{ $course->id }}) ? 'bg-light' : 'bg-white'"
+                                               :style="isEnrolled({{ $course->id }}) ? 'cursor: not-allowed; border-color: #E2E8F0 !important; opacity: 0.85;' : 'cursor: pointer; border-color: #E2E8F0 !important;'">
                                             <input type="checkbox"
                                                    name="course_ids[]"
                                                    value="{{ $course->id }}"
                                                    class="form-check-input mt-1"
-                                                   @checked(in_array($course->id, (array) old('course_ids', [])))>
-                                            <span>
-                                                <span class="fw-semibold d-block" style="font-size: 13.5px; color: #0F172A;">{{ $course->title }}</span>
-                                                <span class="text-muted" style="font-size: 12px;">{{ $course->technology }} &middot; {{ $course->difficulty }}</span>
+                                                   :checked="isSelected({{ $course->id }})"
+                                                   :disabled="isEnrolled({{ $course->id }})"
+                                                   @change="toggleCourse({{ $course->id }}, $event.target.checked)">
+                                            <span class="flex-grow-1">
+                                                <span class="d-flex align-items-center justify-content-between gap-2">
+                                                    <span class="fw-semibold" style="font-size: 13.5px; color: #0F172A;">{{ $course->title }}</span>
+                                                    <span x-show="isEnrolled({{ $course->id }})"
+                                                          x-cloak
+                                                          class="badge rounded-pill"
+                                                          style="background-color: #DCFCE7; color: #166534; font-size: 11px; font-weight: 600;">
+                                                        Already Enrolled
+                                                    </span>
+                                                </span>
+                                                <span class="text-muted d-block" style="font-size: 12px;">{{ $course->technology }} &middot; {{ $course->difficulty }}</span>
                                             </span>
                                         </label>
                                     </div>
                                 @endforeach
+                            </div>
+                            <div x-show="selectedTraineeId !== '' && !hasAvailableCourses()"
+                                 x-cloak
+                                 class="mt-2 p-2.5 rounded-3 border"
+                                 style="background-color: #F0FDF4; border-color: #BBF7D0 !important; color: #166534; font-size: 12.5px;">
+                                This trainee is already actively enrolled in all currently eligible courses.
                             </div>
                         @endif
                         <x-input-error class="mt-1" :messages="$errors->get('course_ids')" />
@@ -85,7 +144,9 @@
 
                 <div class="d-flex justify-content-end gap-2 pt-4 mt-4 border-top" style="border-color: #F1F5F9 !important;">
                     <a href="{{ route('admin.training.enrollments') }}" class="btn-action-edit">Cancel</a>
-                    <button type="submit" class="btn-primary-pill border-0" @disabled($eligibleCourses->isEmpty())>
+                    <button type="submit"
+                            class="btn-primary-pill border-0"
+                            :disabled="@js($eligibleCourses->isEmpty()) || (selectedTraineeId !== '' && !hasAvailableCourses())">
                         Assign Course(s)
                     </button>
                 </div>

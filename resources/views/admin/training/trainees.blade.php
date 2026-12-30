@@ -142,14 +142,40 @@
                                 <td style="color: #64748B; font-size: 13px;">
                                     {{ $trainee->created_at?->format('M d, Y') }}
                                 </td>
-                                <td class="text-end">
-                                    <div class="d-inline-flex gap-1.5">
-                                        <a href="{{ route('admin.training.trainees.edit', $trainee) }}" class="btn-action-edit" style="font-size: 12px !important;">
-                                            Edit
-                                        </a>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center flex-nowrap gap-1.5">
                                         <a href="{{ route('admin.training.enrollments.create', ['trainee' => $trainee->id]) }}" class="btn-action-edit" style="font-size: 12px !important;">
                                             Enroll
                                         </a>
+                                        <a href="{{ route('admin.training.trainees.edit', $trainee) }}"
+                                           class="btn-action-edit d-inline-flex align-items-center justify-content-center"
+                                           style="padding: 6px 8px !important; line-height: 1;"
+                                           title="Edit Trainee"
+                                           aria-label="Edit Trainee">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 20h9"></path>
+                                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                                            </svg>
+                                        </a>
+                                        <button type="button"
+                                                class="btn-action-delete d-inline-flex align-items-center justify-content-center"
+                                                style="padding: 6px 8px !important; line-height: 1;"
+                                                title="Delete Trainee"
+                                                aria-label="Delete Trainee"
+                                                @click="$dispatch('open-delete-modal', {
+                                                    action: '{{ route('admin.training.trainees.destroy', $trainee) }}',
+                                                    title: 'Delete Trainee?',
+                                                    buttonText: 'Delete Trainee',
+                                                    message: 'Are you sure you want to delete <strong>{{ e($trainee->name) }}</strong>? Their enrollments and progress records will also be removed.'
+                                                })">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" y1="11" x2="10" y2="17"></line>
+                                                <line x1="14" y1="11" x2="14" y2="17"></line>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>

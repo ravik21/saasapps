@@ -121,10 +121,19 @@ class EnrollmentController extends Controller
         $eligibleCourses = $this->eligibleCoursesQuery()->get();
         $selectedTraineeId = $request->query('trainee');
 
+        $activeEnrollmentsByTrainee = TrainingEnrollment::query()
+            ->whereIn('user_id', $trainees->pluck('id'))
+            ->where('status', TrainingEnrollment::STATUS_ACTIVE)
+            ->get(['user_id', 'training_course_id'])
+            ->groupBy('user_id')
+            ->map(fn ($rows) => $rows->pluck('training_course_id')->map(fn ($id) => (int) $id)->unique()->values()->all())
+            ->toArray();
+
         return view('admin.training.enrollments.create', compact(
             'trainees',
             'eligibleCourses',
-            'selectedTraineeId'
+            'selectedTraineeId',
+            'activeEnrollmentsByTrainee'
         ));
     }
 

@@ -133,7 +133,7 @@
                             <th scope="col">Duration</th>
                             <th scope="col">Status</th>
                             <th scope="col">Created</th>
-                            <th scope="col" class="text-end" style="width: 220px;">Actions</th>
+                            <th scope="col" class="text-end text-nowrap">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -196,19 +196,45 @@
                                 <td style="color: #64748B; font-size: 12.5px;">
                                     {{ $course->created_at?->format('M d, Y') }}
                                 </td>
-                                <td class="text-end">
-                                    <div class="d-inline-flex align-items-center gap-1.5 flex-wrap justify-content-end">
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-1.5 flex-nowrap justify-content-end">
                                         <a href="{{ route('admin.training.courses.show', $course) }}" class="btn-action-edit" style="padding: 5px 10px !important; font-size: 12px !important;">
                                             Manage
                                         </a>
+                                        <a href="{{ route('admin.training.courses.edit', $course) }}"
+                                           class="btn-action-edit d-inline-flex align-items-center justify-content-center"
+                                           style="padding: 6px 8px !important; line-height: 1;"
+                                           title="Edit Course"
+                                           aria-label="Edit Course">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 20h9"></path>
+                                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                                            </svg>
+                                        </a>
+                                        <button type="button"
+                                                class="btn-action-delete d-inline-flex align-items-center justify-content-center"
+                                                style="padding: 6px 8px !important; line-height: 1;"
+                                                title="Delete Course"
+                                                aria-label="Delete Course"
+                                                @click="$dispatch('open-delete-modal', {
+                                                    action: '{{ route('admin.training.courses.destroy', $course) }}',
+                                                    title: 'Delete Course?',
+                                                    buttonText: 'Delete Course',
+                                                    message: 'Are you sure you want to delete <strong>{{ e($course->title) }}</strong>? All of its modules and lessons will also be permanently deleted.'
+                                                })">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" y1="11" x2="10" y2="17"></line>
+                                                <line x1="14" y1="11" x2="14" y2="17"></line>
+                                            </svg>
+                                        </button>
                                         <div class="dropdown">
                                             <button class="btn btn-sm btn-light border rounded-2 px-2 py-1" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" style="font-size: 12px;">
                                                 More
                                             </button>
                                             <ul class="dropdown-menu dropdown-menu-end shadow-sm border py-1" style="font-size: 13px; border-color: #E2E8F0 !important;">
-                                                <li>
-                                                    <a class="dropdown-item py-1.5 px-3" href="{{ route('admin.training.courses.edit', $course) }}">Edit Course</a>
-                                                </li>
                                                 <li>
                                                     <a class="dropdown-item py-1.5 px-3" href="{{ route('admin.training.courses.preview', $course) }}">Preview Course</a>
                                                 </li>
@@ -220,19 +246,6 @@
                                                             {{ $course->isPublished() ? 'Unpublish' : 'Publish' }}
                                                         </button>
                                                     </form>
-                                                </li>
-                                                <li><hr class="dropdown-divider my-1"></li>
-                                                <li>
-                                                    <button type="button"
-                                                            class="dropdown-item py-1.5 px-3 text-danger"
-                                                            @click="$dispatch('open-delete-modal', {
-                                                                action: '{{ route('admin.training.courses.destroy', $course) }}',
-                                                                title: 'Delete Course?',
-                                                                buttonText: 'Delete Course',
-                                                                message: 'Are you sure you want to delete <strong>{{ e($course->title) }}</strong>? All of its modules and lessons will also be permanently deleted.'
-                                                            })">
-                                                        Delete Course
-                                                    </button>
                                                 </li>
                                             </ul>
                                         </div>

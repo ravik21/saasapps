@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/trainees', [AdminTraineeController::class, 'store'])->name('trainees.store');
             Route::get('/trainees/{trainee}/edit', [AdminTraineeController::class, 'edit'])->name('trainees.edit');
             Route::put('/trainees/{trainee}', [AdminTraineeController::class, 'update'])->name('trainees.update');
+            Route::delete('/trainees/{trainee}', [AdminTraineeController::class, 'destroy'])->name('trainees.destroy');
             Route::get('/reports', [AdminReportController::class, 'index'])->name('reports');
 
             // Enrollments CRUD & Progress Inspection
