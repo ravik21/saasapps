@@ -21,9 +21,14 @@ class TrainingQuestion extends Model
 
     protected $fillable = [
         'training_quiz_id',
+        'training_course_id',
+        'training_lesson_id',
+        'seeder_key',
+        'source_excerpt',
         'question_type',
         'topic',
         'question_text',
+        'explanation',
         'code_language',
         'starter_code',
         'evaluation_guidance',
@@ -46,6 +51,16 @@ class TrainingQuestion extends Model
     public function quiz(): BelongsTo
     {
         return $this->belongsTo(TrainingQuiz::class, 'training_quiz_id');
+    }
+
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(TrainingCourse::class, 'training_course_id');
+    }
+
+    public function lesson(): BelongsTo
+    {
+        return $this->belongsTo(TrainingLesson::class, 'training_lesson_id');
     }
 
     public function options(): HasMany

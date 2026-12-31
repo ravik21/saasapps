@@ -9,6 +9,7 @@ use App\Models\TrainingEnrollment;
 use App\Models\TrainingLessonProgress;
 use App\Models\TrainingQuiz;
 use App\Models\TrainingQuizAttempt;
+use App\Services\TrainingChapterQuizService;
 use App\Services\TrainingProgressService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -16,8 +17,10 @@ use Illuminate\View\View;
 
 class PortalController extends Controller
 {
-    public function __construct(protected TrainingProgressService $progressService)
-    {
+    public function __construct(
+        protected TrainingProgressService $progressService,
+        protected TrainingChapterQuizService $chapterQuizService
+    ) {
     }
 
     /**
@@ -153,10 +156,11 @@ class PortalController extends Controller
 
         $enrolledCourseIds = $enrollments->pluck('training_course_id')->all();
 
-        $assignmentSubmissions = Schema::hasTable('training_assignment_submissions')
+        $assignmentSubmissions = Schema::hasTable('training_assignment_submissions') && ! empty($enrolledCourseIds)
             ? TrainingAssignmentSubmission::query()
                 ->with(['assignment.course'])
                 ->where('user_id', $user->id)
+                ->whereHas('assignment', fn ($q) => $q->published()->whereIn('training_course_id', $enrolledCourseIds))
                 ->latest('submitted_at')
                 ->get()
             : collect();
@@ -165,17 +169,35 @@ class PortalController extends Controller
             ? TrainingAssignment::published()->whereIn('training_course_id', $enrolledCourseIds)->count()
             : 0;
 
-        $quizAttempts = Schema::hasTable('training_quiz_attempts')
+        $availableQuizzes = Schema::hasTable('training_quizzes') && ! empty($enrolledCourseIds)
+            ? TrainingQuiz::query()
+                ->chapterBased()
+                ->published()
+                ->whereIn('training_course_id', $enrolledCourseIds)
+                ->with([
+                    'course',
+                    'module',
+                    'lesson.module',
+                    'questions.options',
+                    'attempts' => fn ($q) => $q->where('user_id', $user->id),
+                ])
+                ->get()
+                ->filter(fn (TrainingQuiz $quiz) => $this->chapterQuizService->isAvailable($quiz))
+                ->values()
+            : collect();
+
+        $availableQuizIds = $availableQuizzes->pluck('id')->all();
+
+        $quizAttempts = Schema::hasTable('training_quiz_attempts') && ! empty($availableQuizIds)
             ? TrainingQuizAttempt::query()
                 ->with(['quiz.course'])
                 ->where('user_id', $user->id)
+                ->whereIn('training_quiz_id', $availableQuizIds)
                 ->latest('started_at')
                 ->get()
             : collect();
 
-        $publishedQuizzesCount = Schema::hasTable('training_quizzes') && ! empty($enrolledCourseIds)
-            ? TrainingQuiz::published()->whereIn('training_course_id', $enrolledCourseIds)->count()
-            : 0;
+        $publishedQuizzesCount = $availableQuizzes->count();
 
         return view('trainee.progress', [
             'user' => $user,

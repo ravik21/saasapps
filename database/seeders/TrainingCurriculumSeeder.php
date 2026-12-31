@@ -115,5 +115,7 @@ class TrainingCurriculumSeeder extends Seeder
                 }
             }
         });
+
+        $this->call(TrainingChapterQuizSeeder::class);
     }
 }

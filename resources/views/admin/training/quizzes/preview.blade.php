@@ -43,8 +43,11 @@
                     <div class="d-flex flex-column gap-2">
                         @foreach ($question->options as $opt)
                             <label class="p-2.5 rounded-3 border d-flex align-items-center gap-2 bg-white">
-                                <input type="radio" disabled name="preview_q_{{ $question->id }}">
+                                <input type="radio" disabled name="preview_q_{{ $question->id }}" @checked($opt->is_correct)>
                                 <span>{{ $opt->option_text }}</span>
+                                @if ($opt->is_correct)
+                                    <span class="small fw-semibold text-success ms-auto">Correct answer</span>
+                                @endif
                             </label>
                         @endforeach
                     </div>
@@ -70,6 +73,15 @@
                     </div>
                 @else
                     <textarea class="form-control rounded-3" rows="3" disabled placeholder="Trainee response area..."></textarea>
+                @endif
+                @if ($question->explanation)
+                    <div class="mt-3 p-3 rounded-3" style="background-color: #F8FAFC;">
+                        <div class="small fw-semibold mb-1">Explanation</div>
+                        <p class="small text-muted mb-0">{{ $question->explanation }}</p>
+                    </div>
+                @endif
+                @if ($quiz->is_chapter_quiz && $question->admin_source_excerpt)
+                    <div class="mt-2 small text-muted"><strong>Chapter evidence:</strong> {{ $question->admin_source_excerpt }}</div>
                 @endif
             </div>
         @empty

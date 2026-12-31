@@ -48,7 +48,7 @@
 
                         @if ($isCompleted)
                             <span class="badge rounded-pill px-3 py-1.5" style="background-color: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; font-size: 12px; font-weight: 600;">
-                                ✓ Completed
+                                ✓ Read
                             </span>
                         @endif
                     </div>
@@ -180,7 +180,6 @@
                             @include('trainee.learn._linked_assignments')
                         @endif
 
-                        @include('trainee.learn._linked_quizzes')
                     </div>
 
                     @if ($lesson->resource_path)
@@ -200,23 +199,26 @@
                                     &larr; Previous Lesson
                                 </a>
                             @endif
-                            @if ($nextLesson)
-                                <a href="{{ route('training.my-courses.lesson', [$course, $nextLesson]) }}" class="btn-action-edit">
-                                    Next Lesson &rarr;
-                                </a>
-                            @endif
                         </div>
 
-                        <div>
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
                             @if ($isCompleted)
-                                <span class="badge rounded-pill px-3 py-2" style="background-color: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; font-size: 12.5px;">
-                                    ✓ Lesson Completed
-                                </span>
+                                @if ($lessonQuiz && $lessonQuiz->questions_count > 0)
+                                    <span class="small text-muted">Quiz is optional</span>
+                                    <a href="{{ route('training.my-courses.quizzes.show', [$course, $lessonQuiz]) }}" class="btn-primary-pill">
+                                        {{ $quizAttempts->isNotEmpty() ? 'Take Quiz Again' : 'Take Quiz' }} &rarr;
+                                    </a>
+                                @endif
+                                @if ($nextLesson)
+                                    <a href="{{ route('training.my-courses.lesson', [$course, $nextLesson]) }}" class="btn-action-edit">
+                                        Next Chapter &rarr;
+                                    </a>
+                                @endif
                             @else
                                 <form method="POST" action="{{ route('training.my-courses.lesson.complete', [$course, $lesson]) }}" class="m-0">
                                     @csrf
                                     <button type="submit" class="btn-primary-pill border-0">
-                                        Mark as Complete
+                                        Mark as Read
                                     </button>
                                 </form>
                             @endif

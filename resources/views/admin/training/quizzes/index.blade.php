@@ -26,117 +26,57 @@
             </a>
         </div>
 
-        <!-- Filters -->
-        <div class="admin-card p-3 mb-4">
-            <form method="GET" action="{{ route('admin.training.quizzes.index') }}" class="row g-2 align-items-end">
-                <div class="col-md-4">
-                    <label class="form-label small fw-semibold text-uppercase">Search</label>
-                    <input type="text" name="search" value="{{ $search }}" placeholder="Quiz title..." class="form-control rounded-3">
+        @forelse ($courses as $course)
+            <a href="{{ route('admin.training.quizzes.course', $course) }}" class="admin-card d-block p-4 p-lg-5 mb-3 text-decoration-none" style="color: inherit;" aria-labelledby="course-{{ $course->id }}-title">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            @if ($course->technology)
+                                <span class="badge-count-pill">{{ $course->technology }}</span>
+                            @endif
+                            @if ($course->isPublished())
+                                <span class="badge rounded-pill px-2.5 py-1" style="background-color: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; font-size: 11px;">Published</span>
+                            @else
+                                <span class="badge rounded-pill px-2.5 py-1" style="background-color: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; font-size: 11px;">Draft</span>
+                            @endif
+                        </div>
+                        <h2 id="course-{{ $course->id }}-title" class="editorial-title mb-1" style="font-size: 1.5rem; color: #0F172A;">
+                            {{ $course->title }}
+                        </h2>
+                    </div>
+                    <span class="btn-action-edit">View chapter quizzes &rarr;</span>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label small fw-semibold text-uppercase">Course</label>
-                    <select name="course" class="form-select rounded-3">
-                        <option value="">All Courses</option>
-                        @foreach ($courses as $c)
-                            <option value="{{ $c->id }}" @selected((string) $courseId === (string) $c->id)>{{ $c->title }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <label class="form-label small fw-semibold text-uppercase">Status</label>
-                    <select name="status" class="form-select rounded-3">
-                        <option value="">All</option>
-                        <option value="published" @selected($status === 'published')>Published</option>
-                        <option value="draft" @selected($status === 'draft')>Draft</option>
-                    </select>
-                </div>
-                <div class="col-md-2 d-flex gap-2">
-                    <button type="submit" class="btn-primary-pill border-0 w-100 justify-content-center">Filter</button>
-                    <a href="{{ route('admin.training.quizzes.index') }}" class="btn-action-edit">Reset</a>
-                </div>
-            </form>
-        </div>
 
-        <!-- Quizzes Table -->
-        <div class="admin-card">
-            <div class="table-responsive">
-                <table class="table admin-table align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th>Quiz</th>
-                            <th>Course / Scope</th>
-                            <th>Questions</th>
-                            <th>Marks (Pass)</th>
-                            <th>Time / Attempts</th>
-                            <th>Status</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($quizzes as $quiz)
-                            <tr>
-                                <td>
-                                    <a href="{{ route('admin.training.quizzes.show', $quiz) }}" class="fw-semibold text-decoration-none" style="color: #0F172A;">
-                                        {{ $quiz->title }}
-                                    </a>
-                                    <div class="small text-muted">{{ $quiz->attempts_count }} {{ Str::plural('attempt', $quiz->attempts_count) }}</div>
-                                </td>
-                                <td>
-                                    <div class="fw-medium">{{ $quiz->course?->title }}</div>
-                                    <div class="small text-muted">
-                                        @if ($quiz->lesson)
-                                            {{ $quiz->module?->title }} &rsaquo; {{ $quiz->lesson->title }}
-                                        @elseif ($quiz->module)
-                                            Module: {{ $quiz->module->title }}
-                                        @else
-                                            Course-level
-                                        @endif
-                                    </div>
-                                </td>
-                                <td>
-                                    <span class="badge-count-pill">{{ $quiz->questions_count }}</span>
-                                </td>
-                                <td>
-                                    {{ $quiz->total_marks }} <span class="text-muted small">(Pass: {{ $quiz->passing_marks }})</span>
-                                </td>
-                                <td class="small text-muted">
-                                    <div>{{ $quiz->time_limit_minutes > 0 ? $quiz->time_limit_minutes . ' mins' : 'Untimed' }}</div>
-                                    <div>Max {{ $quiz->max_attempts }} {{ Str::plural('attempt', $quiz->max_attempts) }}</div>
-                                </td>
-                                <td>
-                                    @if ($quiz->isPublished())
-                                        <span class="badge rounded-pill px-2.5 py-1" style="background-color: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; font-size: 11px;">Published</span>
-                                    @else
-                                        <span class="badge rounded-pill px-2.5 py-1" style="background-color: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; font-size: 11px;">Draft</span>
-                                    @endif
-                                </td>
-                                <td class="text-end">
-                                    <div class="d-inline-flex gap-1.5">
-                                        <a href="{{ route('admin.training.quizzes.show', $quiz) }}" class="btn-action-edit" style="font-size: 12px !important;">Questions</a>
-                                        <a href="{{ route('admin.training.quizzes.edit', $quiz) }}" class="btn-action-edit" style="font-size: 12px !important;">Edit</a>
-                                        <form method="POST" action="{{ route('admin.training.quizzes.toggle-publish', $quiz) }}" class="m-0">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="btn-action-edit" style="font-size: 12px !important;">
-                                                {{ $quiz->isPublished() ? 'Unpublish' : 'Publish' }}
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="py-5 text-center text-muted">
-                                    No quizzes found. <a href="{{ route('admin.training.quizzes.create') }}" class="text-dark fw-semibold">Create your first quiz</a>.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-lg-4">
+                        <div class="small text-muted">Total chapters</div>
+                        <div class="fw-semibold">{{ $course->total_chapters }} {{ Str::plural('chapter', $course->total_chapters) }}</div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="small text-muted">Total quizzes</div>
+                        <div class="fw-semibold">
+                            {{ $course->total_quizzes }} {{ Str::plural('quiz', $course->total_quizzes) }}
+                            @if ($course->other_quizzes_count > 0)
+                                <span class="small fw-normal text-muted">({{ $course->chapter_quizzes_count }} chapter, {{ $course->other_quizzes_count }} other)</span>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="small text-muted">Quiz status</div>
+                        <div class="fw-semibold">{{ $course->published_quizzes }} published &middot; {{ $course->draft_quizzes }} draft</div>
+                    </div>
+                </div>
+
+                <div class="progress" role="progressbar" aria-label="{{ $course->title }} published quizzes" aria-valuenow="{{ $course->quiz_published_percentage }}" aria-valuemin="0" aria-valuemax="100" style="height: 6px;">
+                    <div class="progress-bar" style="width: {{ $course->quiz_published_percentage }}%;"></div>
+                </div>
+            </a>
+        @empty
+            <div class="admin-card p-5 text-center">
+                <h2 class="editorial-title mb-2" style="font-size: 1.35rem;">No courses found</h2>
+                <p class="text-muted mb-3">Course quizzes will appear here dynamically as courses are added.</p>
+                <a href="{{ route('admin.training.quizzes.create') }}" class="btn-primary-pill">+ Create Quiz</a>
             </div>
-            @if ($quizzes->hasPages())
-                <div class="p-3 border-top">{{ $quizzes->links() }}</div>
-            @endif
-        </div>
+        @endforelse
     </div>
 </x-app-layout>

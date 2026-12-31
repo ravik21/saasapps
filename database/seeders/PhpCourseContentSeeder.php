@@ -347,5 +347,7 @@ class PhpCourseContentSeeder extends Seeder
                 }
             }
         });
+
+        $this->call(TrainingChapterQuizSeeder::class);
     }
 }

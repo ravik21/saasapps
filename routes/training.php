@@ -61,9 +61,11 @@ Route::middleware('auth')->group(function () {
                 Route::get('/{submission}/download', [AdminSubmissionReviewController::class, 'download'])->name('download');
             });
 
-            // Quizzes & Question Builder CRUD
+            // Quiz management and attempt review
             Route::prefix('/quizzes')->name('quizzes.')->group(function () {
                 Route::get('/', [AdminQuizController::class, 'index'])->name('index');
+                Route::get('/courses/{course}', [AdminQuizController::class, 'course'])->name('course');
+                Route::post('/chapters/{course}/{module}/{lesson}', [AdminQuizController::class, 'createChapterQuiz'])->name('chapters.store');
                 Route::get('/create', [AdminQuizController::class, 'create'])->name('create');
                 Route::post('/', [AdminQuizController::class, 'store'])->name('store');
                 Route::get('/{quiz}', [AdminQuizController::class, 'show'])->name('show');
@@ -72,13 +74,11 @@ Route::middleware('auth')->group(function () {
                 Route::patch('/{quiz}/toggle-publish', [AdminQuizController::class, 'togglePublish'])->name('toggle-publish');
                 Route::get('/{quiz}/preview', [AdminQuizController::class, 'preview'])->name('preview');
                 Route::delete('/{quiz}', [AdminQuizController::class, 'destroy'])->name('destroy');
-
                 Route::post('/{quiz}/questions', [AdminQuizController::class, 'storeQuestion'])->name('questions.store');
                 Route::put('/{quiz}/questions/{question}', [AdminQuizController::class, 'updateQuestion'])->name('questions.update');
                 Route::post('/{quiz}/questions/reorder', [AdminQuizController::class, 'reorderQuestions'])->name('questions.reorder');
                 Route::delete('/{quiz}/questions/{question}', [AdminQuizController::class, 'destroyQuestion'])->name('questions.destroy');
             });
-
             Route::get('/quiz-attempts/{attempt}', [AdminSubmissionReviewController::class, 'showQuizAttempt'])->name('quiz-attempts.show');
             Route::post('/quiz-attempts/{attempt}/evaluate', [AdminSubmissionReviewController::class, 'evaluateQuizAttempt'])->name('quiz-attempts.evaluate');
 
@@ -136,8 +136,9 @@ Route::middleware('auth')->group(function () {
             Route::post('/my-courses/{course}/assignments/{assignment}/submit', [TraineeAssignmentController::class, 'submit'])->name('my-courses.assignments.submit');
             Route::get('/my-courses/{course}/assignments/{assignment}/submissions/{submission}/download', [TraineeAssignmentController::class, 'downloadSubmission'])->name('my-courses.assignments.download');
 
-            // Trainee Quizzes
+            // Chapter-based trainee quizzes
             Route::get('/quizzes', [TraineeQuizController::class, 'index'])->name('quizzes.index');
+            Route::get('/quizzes/{course}', [TraineeQuizController::class, 'course'])->name('quizzes.course');
             Route::get('/my-courses/{course}/quizzes/{quiz}', [TraineeQuizController::class, 'show'])->name('my-courses.quizzes.show');
             Route::post('/my-courses/{course}/quizzes/{quiz}/start', [TraineeQuizController::class, 'start'])->name('my-courses.quizzes.start');
             Route::get('/my-courses/{course}/quizzes/{quiz}/attempts/{attempt}', [TraineeQuizController::class, 'attempt'])->name('my-courses.quizzes.attempt');

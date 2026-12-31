@@ -12,6 +12,7 @@ class TrainingQuestionOption extends Model
 
     protected $fillable = [
         'training_question_id',
+        'seeder_key',
         'option_text',
         'is_correct',
         'sort_order',

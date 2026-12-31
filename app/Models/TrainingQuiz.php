@@ -13,12 +13,15 @@ class TrainingQuiz extends Model
     use HasFactory;
 
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_PUBLISHED = 'published';
 
     protected $fillable = [
         'training_course_id',
         'training_module_id',
         'training_lesson_id',
+        'is_chapter_quiz',
+        'seeder_key',
         'title',
         'slug',
         'description',
@@ -42,6 +45,7 @@ class TrainingQuiz extends Model
             'total_marks' => 'integer',
             'passing_marks' => 'integer',
             'max_attempts' => 'integer',
+            'is_chapter_quiz' => 'boolean',
             'randomize_questions' => 'boolean',
             'randomize_options' => 'boolean',
             'show_results_after_submission' => 'boolean',
@@ -82,6 +86,11 @@ class TrainingQuiz extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PUBLISHED);
+    }
+
+    public function scopeChapterBased(Builder $query): Builder
+    {
+        return $query->where('is_chapter_quiz', true);
     }
 
     public function isPublished(): bool

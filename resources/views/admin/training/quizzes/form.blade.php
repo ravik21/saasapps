@@ -95,7 +95,8 @@
 
                     <div class="col-md-2">
                         <label class="form-label fw-semibold small text-uppercase">Max Attempts *</label>
-                        <input type="number" name="max_attempts" min="1" max="100" value="{{ old('max_attempts', $quiz->max_attempts) }}" required class="form-control rounded-3">
+                        <input type="number" name="max_attempts" min="0" max="100" value="{{ old('max_attempts', $quiz->max_attempts) }}" required class="form-control rounded-3">
+                        <div class="form-text small">Set 0 for unlimited attempts.</div>
                         <x-input-error class="mt-1" :messages="$errors->get('max_attempts')" />
                     </div>
 

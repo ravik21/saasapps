@@ -9,6 +9,7 @@ use App\Models\TrainingEnrollment;
 use App\Models\TrainingLesson;
 use App\Models\TrainingQuizAttempt;
 use App\Models\User;
+use App\Services\TrainingChapterQuizService;
 use App\Services\TrainingProgressService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,9 +17,10 @@ use Illuminate\View\View;
 
 class LearningController extends Controller
 {
-    public function __construct(protected TrainingProgressService $progressService)
-    {
-    }
+    public function __construct(
+        protected TrainingProgressService $progressService,
+        protected TrainingChapterQuizService $chapterQuizService
+    ) {}
 
     /**
      * Ensure the trainee has a visible enrollment and the course is published.
@@ -71,19 +73,11 @@ class LearningController extends Controller
             ->get()
             ->map(function ($module) use ($user, $completedLessonIds) {
                 $module->progress_stats = $this->progressService->moduleProgress($user, $module, $completedLessonIds);
+
                 return $module;
             });
 
         $assignments = $course->assignments()->published()->with(['module', 'lesson'])->get();
-        $quizzes = $course->quizzes()->published()->with(['module', 'lesson'])->withCount('questions')->get();
-        $quizAttemptsByQuiz = $quizzes->isNotEmpty()
-            ? TrainingQuizAttempt::query()
-                ->where('user_id', $user->id)
-                ->whereIn('training_quiz_id', $quizzes->pluck('id')->all())
-                ->orderByDesc('attempt_number')
-                ->get()
-                ->groupBy('training_quiz_id')
-            : collect();
 
         return view('trainee.learn.course', compact(
             'course',
@@ -92,9 +86,7 @@ class LearningController extends Controller
             'courseProgress',
             'completedLessonIds',
             'continueLesson',
-            'assignments',
-            'quizzes',
-            'quizAttemptsByQuiz'
+            'assignments'
         ));
     }
 
@@ -135,6 +127,7 @@ class LearningController extends Controller
             ->get()
             ->map(function ($module) use ($user, $completedLessonIds) {
                 $module->progress_stats = $this->progressService->moduleProgress($user, $module, $completedLessonIds);
+
                 return $module;
             });
 
@@ -160,20 +153,25 @@ class LearningController extends Controller
                 ->groupBy('training_assignment_id')
             : collect();
 
-        $linkedQuizzes = $lesson->quizzes()
+        $lessonQuiz = $lesson->quizzes()
+            ->chapterBased()
             ->published()
+            ->where('training_course_id', $course->id)
+            ->where('training_module_id', $lesson->training_module_id)
+            ->where('training_lesson_id', $lesson->id)
             ->withCount('questions')
+            ->with(['course', 'module', 'lesson.module', 'questions.options'])
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get();
+            ->get()
+            ->first(fn ($quiz) => $this->chapterQuizService->isAvailable($quiz));
 
-        $attemptsByQuiz = $linkedQuizzes->isNotEmpty()
+        $quizAttempts = $lessonQuiz
             ? TrainingQuizAttempt::query()
                 ->where('user_id', $user->id)
-                ->whereIn('training_quiz_id', $linkedQuizzes->pluck('id')->all())
+                ->where('training_quiz_id', $lessonQuiz->id)
                 ->orderByDesc('attempt_number')
                 ->get()
-                ->groupBy('training_quiz_id')
             : collect();
 
         return view('trainee.learn.lesson', compact(
@@ -189,8 +187,8 @@ class LearningController extends Controller
             'isCompleted',
             'linkedAssignments',
             'submissionsByAssignment',
-            'linkedQuizzes',
-            'attemptsByQuiz'
+            'lessonQuiz',
+            'quizAttempts'
         ));
     }
 
@@ -207,6 +205,6 @@ class LearningController extends Controller
 
         return redirect()
             ->route('training.my-courses.lesson', [$course, $lesson])
-            ->with('success', 'Lesson marked as complete.');
+            ->with('success', 'Chapter marked as read.');
     }
 }

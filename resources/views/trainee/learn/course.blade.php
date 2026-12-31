@@ -104,32 +104,6 @@
                     </div>
                 @endif
 
-                @if (isset($quizzes) && $quizzes->isNotEmpty())
-                    <div class="admin-card p-4 mt-4">
-                        <h3 class="editorial-title mb-3" style="font-size: 1.25rem;">Quizzes</h3>
-                        @foreach ($quizzes as $qz)
-                            @php
-                                $qzAttempts = isset($quizAttemptsByQuiz) ? $quizAttemptsByQuiz->get($qz->id, collect()) : collect();
-                                $bestQz = $qzAttempts->where('status', \App\Models\TrainingQuizAttempt::STATUS_EVALUATED)->sortByDesc('score')->first();
-                            @endphp
-                            <div class="d-flex justify-content-between align-items-center py-2.5 {{ !$loop->last ? 'border-bottom' : '' }}">
-                                <div>
-                                    <div class="fw-semibold" style="color: #0F172A;">{{ $qz->title }}</div>
-                                    <div class="small text-muted">
-                                        {{ $qz->questions_count }} questions &middot; {{ $qz->total_marks }} marks (Pass: {{ $qz->passing_marks }})
-                                        &middot; {{ $qz->time_limit_minutes > 0 ? $qz->time_limit_minutes . ' mins' : 'Untimed' }}
-                                        @if ($bestQz)
-                                            &middot; Best: {{ $bestQz->score }}/{{ $bestQz->total_marks }} ({{ number_format($bestQz->percentage, 1) }}%)
-                                        @endif
-                                    </div>
-                                </div>
-                                <a href="{{ route('training.my-courses.quizzes.show', [$course, $qz]) }}" class="btn-action-edit" style="font-size: 12px !important;">
-                                    {{ $qzAttempts->isNotEmpty() ? 'View / Retake' : 'Take Quiz' }}
-                                </a>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
             </div>
         </div>
     </div>

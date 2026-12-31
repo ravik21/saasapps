@@ -162,15 +162,15 @@ class EnrollmentController extends Controller
                 ]);
             }
 
-            $alreadyActive = TrainingEnrollment::query()
+            $alreadyEnrolled = TrainingEnrollment::query()
                 ->where('user_id', $trainee->id)
                 ->where('training_course_id', $course->id)
-                ->where('status', TrainingEnrollment::STATUS_ACTIVE)
+                ->visibleToTrainee()
                 ->exists();
 
-            if ($alreadyActive) {
+            if ($alreadyEnrolled) {
                 throw ValidationException::withMessages([
-                    'course_ids' => "{$trainee->name} already has an active enrollment in \"{$course->title}\".",
+                    'course_ids' => "{$trainee->name} already has an active or completed enrollment in \"{$course->title}\".",
                 ]);
             }
         }
@@ -315,16 +315,16 @@ class EnrollmentController extends Controller
             ]);
         }
 
-        $duplicateActive = TrainingEnrollment::query()
+        $duplicateEnrollment = TrainingEnrollment::query()
             ->where('user_id', $enrollment->user_id)
             ->where('training_course_id', $enrollment->training_course_id)
-            ->where('status', TrainingEnrollment::STATUS_ACTIVE)
+            ->visibleToTrainee()
             ->where('id', '!=', $enrollment->id)
             ->exists();
 
-        if ($duplicateActive) {
+        if ($duplicateEnrollment) {
             throw ValidationException::withMessages([
-                'status' => 'This trainee already has another active enrollment for this course.',
+                'status' => 'This trainee already has another active or completed enrollment for this course.',
             ]);
         }
     }
